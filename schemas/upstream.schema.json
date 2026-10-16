@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pollen-works/pollen-forage/schemas/upstream.schema.json",
+  "title": "Upstream registry entry",
+  "description": "A single upstream project tracked by Pollen Forage.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "url",
+    "kind",
+    "license",
+    "tier",
+    "status",
+    "targets"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable name of the upstream project."
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Canonical URL of the upstream project (repository or specification home)."
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["reference", "dependency", "code-source"],
+      "description": "How Pollen tracks this upstream: ideas only, a runtime dependency, or code to copy/adapt/fork."
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["declared", "verified", "verified_at", "notes"],
+      "properties": {
+        "declared": {
+          "type": ["string", "null"],
+          "description": "SPDX identifier as declared by the upstream project itself."
+        },
+        "verified": {
+          "type": ["string", "null"],
+          "description": "SPDX identifier as actually confirmed by a human/AI review of the LICENSE file. Null if not yet verified."
+        },
+        "verified_at": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Date the license was verified. Null if not yet verified."
+        },
+        "notes": {
+          "type": ["string", "null"],
+          "description": "Caveats about the license, e.g. subfolders under a different license, ambiguity, or verification method."
+        }
+      }
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["allowed", "careful", "banned", "unknown"],
+      "description": "License tier as defined by LICENSE_POLICY.md."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["approved", "pending", "blocked"],
+      "description": "Registration status of this upstream entry."
+    },
+    "targets": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Pollen repositories that this upstream is relevant to."
+    },
+    "watch": {
+      "type": ["string", "null"],
+      "description": "What to watch for in future releases of this upstream (e.g. new spec versions, license changes)."
+    },
+    "last_reviewed_version": {
+      "type": ["string", "null"],
+      "description": "Version/tag/commit of the upstream that was last reviewed."
+    },
+    "reviewed_at": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "Date of the last review of this upstream entry."
+    },
+    "notes": {
+      "type": ["string", "null"],
+      "description": "Free-form notes about this upstream entry, including review decisions and approvers."
+    }
+  }
+}
