@@ -1,0 +1,180 @@
+# Pollen Forage upstream registry.
+#
+# Schema: schemas/upstream.schema.json
+# Policy: LICENSE_POLICY.md
+#
+# Seed set: upstreams tracked by pollen-protocol (all kind: reference —
+# ideas/architecture only, no code copied).
+
+- name: CloudEvents
+  url: https://github.com/cloudevents/spec
+  kind: reference
+  license:
+    declared: Apache-2.0
+    verified: Apache-2.0
+    verified_at: "2026-10-15"
+    notes: >-
+      Confirmed from the LICENSE file at
+      github.com/cloudevents/spec (Apache License 2.0 text).
+  tier: allowed
+  status: approved
+  targets:
+    - pollen-protocol
+  watch: >-
+    New spec major/minor versions; changes to the MQTT protocol binding
+    (currently WIP) and to the CloudEvents extension attribute registry.
+  last_reviewed_version: v1.0.2
+  reviewed_at: "2026-10-15"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-15. Adopted as the
+    base of the pollen-protocol v0.1 envelope. See decisions/cloudevents.md.
+
+- name: Sparkplug
+  url: https://github.com/eclipse-sparkplug/sparkplug
+  kind: reference
+  license:
+    declared: EPL-2.0
+    verified: EPL-2.0
+    verified_at: "2026-10-15"
+    notes: >-
+      Confirmed from the LICENSE file at
+      github.com/eclipse-sparkplug/sparkplug (Eclipse Public License 2.0
+      text).
+  tier: careful
+  status: approved
+  targets:
+    - pollen-protocol
+  watch: >-
+    New major Sparkplug version; changes to topic namespace structure,
+    birth/death certificate semantics, or payload schema that pollen-hive
+    might want to interoperate with.
+  last_reviewed_version: v3.0.0
+  reviewed_at: "2026-10-15"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-15. tier: careful
+    (EPL-2.0) is acceptable here because kind is reference only — Pollen
+    studies Sparkplug's MQTT topic/session model for ideas, no Sparkplug
+    code or text is copied or distributed.
+
+- name: Homie Convention
+  url: https://github.com/homieiot/convention
+  kind: reference
+  license:
+    declared: CC-BY-4.0
+    verified: CC-BY-4.0
+    verified_at: "2026-10-15"
+    notes: >-
+      Confirmed from LICENSE.md at github.com/homieiot/convention
+      (Creative Commons Attribution 4.0 International text). This is a
+      documentation/specification license, evaluated under the
+      documentation license table in LICENSE_POLICY.md §4.2, not the
+      software table in §4.1.
+  tier: allowed
+  status: approved
+  targets:
+    - pollen-protocol
+  watch: >-
+    New major convention version (currently v5.0.0) affecting topic
+    structure, device lifecycle states, or discovery semantics.
+  last_reviewed_version: v5.0.0
+  reviewed_at: "2026-10-15"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-15 as kind: reference
+    under the documentation license table (CC-BY-4.0 is allowed).
+
+- name: AsyncAPI
+  url: https://github.com/asyncapi/spec
+  kind: reference
+  license:
+    declared: Apache-2.0
+    verified: Apache-2.0
+    verified_at: "2026-10-15"
+    notes: >-
+      Confirmed from the LICENSE file at github.com/asyncapi/spec
+      (Apache License 2.0 text).
+  tier: allowed
+  status: approved
+  targets:
+    - pollen-protocol
+  watch: >-
+    New major spec version; changes to MQTT bindings and to how channels/
+    operations are modeled, relevant to documenting pollen-protocol's own
+    API surface.
+  last_reviewed_version: v3.1.0
+  reviewed_at: "2026-10-15"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-15.
+
+- name: JSON Schema
+  url: https://github.com/json-schema-org/json-schema-spec
+  kind: reference
+  license:
+    declared: BSD-3-Clause
+    verified: BSD-3-Clause
+    verified_at: "2026-10-15"
+    notes: >-
+      Confirmed from the LICENSE file at
+      github.com/json-schema-org/json-schema-spec. GitHub's own license
+      detector reports this repository as "Other/NOASSERTION", but the
+      LICENSE file text itself is the standard 3-clause BSD license.
+  tier: allowed
+  status: approved
+  targets:
+    - pollen-protocol
+  watch: >-
+    Changes to the core/validation vocabulary draft used as the basis for
+    schemas/upstream.schema.json and any schema in pollen-protocol.
+  last_reviewed_version: main@ceb199c (2026-10-14)
+  reviewed_at: "2026-10-15"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-15. No recent tagged
+    release exists (living spec); reviewed against the main branch.
+
+- name: United Manufacturing Hub
+  url: https://github.com/united-manufacturing-hub/united-manufacturing-hub
+  kind: reference
+  license:
+    declared: Apache-2.0
+    verified: Apache-2.0
+    verified_at: "2026-10-15"
+    notes: >-
+      Confirmed from the LICENSE file at
+      github.com/united-manufacturing-hub/united-manufacturing-hub
+      (Apache License 2.0 text). Not inspected folder-by-folder for
+      vendored code under a different license.
+  tier: allowed
+  status: approved
+  targets:
+    - pollen-protocol
+  watch: >-
+    Architecture changes to their Unified Namespace (UNS) approach and
+    MQTT/Kafka bridging patterns.
+  last_reviewed_version: v0.44.43
+  reviewed_at: "2026-10-15"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-15.
+
+- name: MTConnect
+  url: https://github.com/mtconnect
+  kind: reference
+  license:
+    declared: null
+    verified: null
+    verified_at: null
+    notes: >-
+      The MTConnect standard has no single canonical repository: the
+      mtconnect GitHub organization hosts ~80 tool/adapter repositories
+      with no central "spec" repo carrying one clear license for the
+      standard text itself. Left unverified rather than guessing which
+      repository (or its license) represents the standard.
+  tier: unknown
+  status: pending
+  targets:
+    - pollen-protocol
+  watch: >-
+    Identify the authoritative source (and its license) for the MTConnect
+    standard text before any further review; new standard versions.
+  last_reviewed_version: null
+  reviewed_at: "2026-10-15"
+  notes: >-
+    Still pending as of 2026-10-15 — license could not be located/verified.
