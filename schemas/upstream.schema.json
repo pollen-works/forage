@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/pollen-works/pollen-forage/schemas/upstream.schema.json",
+  "$id": "https://github.com/pollen-works/forage/schemas/upstream.schema.json",
   "title": "Upstream registry entry",
   "description": "A single upstream project tracked by Pollen Forage.",
   "type": "object",
