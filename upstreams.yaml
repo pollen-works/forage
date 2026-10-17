@@ -175,31 +175,54 @@
   kind: reference
   license:
     declared: null
-    verified: null
-    verified_at: null
+    verified: "MTConnect Specification and Materials License (custom AMT grant; non-SPDX)"
+    verified_at: "2026-10-17"
     notes: >-
-      The MTConnect standard has no single canonical repository: the
-      mtconnect GitHub organization hosts ~80 tool/adapter repositories
-      with no central "spec" repo carrying one clear license for the
-      standard text itself. Left unverified rather than guessing which
-      repository (or its license) represents the standard.
+      The mtconnect GitHub organization still has no single canonical
+      spec repository (confirmed again 2026-10-17 via the GitHub API:
+      the `documentation` repo that feeds docs.mtconnect.org carries no
+      detected LICENSE file). Per the amended task instructions, checked
+      the terms published by the MTConnect Institute for the STANDARD
+      DOCUMENT itself instead: page i of "MTConnect Standard Part 1.0 -
+      Overview and Fundamentals" v1.8.0
+      (https://docs.mtconnect.org/MTConnect_Part_1-0-Overview_and_Fundamentals_1-8-0.pdf)
+      was fetched and read directly. It carries an explicit AMT
+      copyright notice and a named but non-SPDX license grant:
+      non-exclusive, non-transferable, REVOCABLE, non-sublicensable,
+      verbatim-only (no modifications) reproduction/redistribution. This
+      is not a CC license and does not match any identifier in
+      LICENSE_POLICY.md §4.1/§4.2, so `verified` records a description
+      rather than an SPDX id and `tier` stays `unknown` per §4.3 (must
+      not be guessed into an adjacent tier). This license covers the
+      PROSE STANDARD TEXT only — it is explicitly separate from, and
+      does not apply to, the Apache-2.0/MIT licenses on MTConnect code
+      repositories (e.g. mtconnect/schema, mtconnect/cppagent), which
+      were not relied on for this classification. Full details,
+      including what the grant permits/forbids, in
+      decisions/mtconnect.md Facts §1.
   tier: unknown
   status: pending
   targets:
     - protocol
   clean_room: required
   watch: >-
-    Identify the authoritative source (and its license) for the MTConnect
-    standard text before any further review; new standard versions.
-  last_reviewed_version: null
-  reviewed_at: "2026-10-15"
+    Locate and review the full text of the "MTConnect Specification
+    Implementer License Agreement" / "MTConnect Intellectual Property
+    Policy and Agreement" referenced on the same page (only their
+    existence was found, not their text) — relevant only if Pollen ever
+    moves beyond kind: reference toward implementing/claiming MTConnect
+    conformance. New standard versions; whether LICENSE_POLICY.md should
+    eventually add a table entry for this custom document-license shape.
+  last_reviewed_version: "Part 1.0 Overview and Fundamentals, v1.8.0 (2021-09-06)"
+  reviewed_at: "2026-10-17"
   notes: >-
-    Still pending as of 2026-10-15 — license could not be located/verified.
-    PENDING: clean_room is set to 'required' only as a provisional
-    safeguard per LICENSE_POLICY.md §8.1, because tier is still
-    'unknown' (rule 9) — it is NOT a substitute for verifying the
-    license. Once the authoritative license is identified, tier MUST be
-    reassessed per §4, and clean_room MUST be reassessed with it: it may
-    drop to not_required (if the license lands in an allowed/careful
-    use that doesn't require copying), stay required, or become
-    followed only if the clean-room process in §8.2 was actually run.
+    Still status: pending as of 2026-10-17 pending human sign-off per
+    LICENSE_POLICY.md §9 (AI proposes, human decides) — the license text
+    itself has now been located and read (see license.notes and
+    decisions/mtconnect.md), it is simply not SPDX-cataloged. tier stays
+    `unknown` and clean_room stays `required` (LICENSE_POLICY.md §8.1,
+    §7 rule 9): a human reviewer must decide whether this custom,
+    revocable, verbatim-only grant is acceptable for Pollen's
+    kind: reference use before status can move to approved. See
+    decisions/mtconnect.md for the full research record and PROPOSED
+    (unapproved) protocol step 2 recommendations.
