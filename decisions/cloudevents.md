@@ -32,6 +32,25 @@ adopt
   check the way a plain increasing integer does. `seq` is simpler to
   reason about across restarts of a collector (as long as it never
   resets) and avoids relying on lexicographic string ordering rules.
+- `seq` is kept within the signed 32-bit range (`0` to `2147483647`)
+  that CloudEvents' core type system defines for its `Integer` type,
+  rather than deviating from it to get an unbounded counter. This keeps
+  `seq` a conformant CloudEvents `Integer` and representable by
+  CloudEvents SDKs that model it as a signed 32-bit integer (e.g. Go's
+  `sdk-go`). At a sustained rate of 1 event/s this bound is reached
+  after ~68 years, and after ~13.6 years at 5 events/s — both far
+  beyond realistic Pollen hardware service life; `pollen-protocol`
+  documents this as a known v0.1 limitation rather than specifying a
+  wraparound/reset mechanism now.
+- Unrecognized CloudEvents extension attributes (i.e. not one of
+  `pollenversion`/`seq`/`timesynced`) are accepted by `pollen-protocol`
+  as long as their name follows CloudEvents' own naming convention
+  (lower-case ASCII letters and digits only), with no length limit
+  enforced — CloudEvents only recommends ("SHOULD NOT exceed") staying
+  under 20 characters, it does not require it, so `pollen-protocol`
+  does not enforce that recommendation on extensions it does not
+  define. The 20-character cap is applied only to extensions Pollen
+  itself defines, as a stricter, self-imposed policy.
 - License: Apache-2.0, tier `allowed`, kind `reference` — no CloudEvents
   code is copied; only the envelope design is reused.
 
@@ -44,3 +63,11 @@ adopt
 Revisit this decision if/when the CloudEvents MQTT binding leaves WIP
 status — at that point pollen-protocol should re-evaluate whether to
 declare conformance to it instead of only taking it as a reference.
+
+**2026-10-17**: during implementation of `pollen-protocol` v0.1.0 (step
+1, the envelope), two follow-up decisions were made and are recorded in
+the Justification section above: keeping `seq` within CloudEvents'
+32-bit `Integer` bound instead of deviating from it, and accepting
+unrecognized extensions by valid name without a length limit. See
+`pollen-protocol` `SPEC.md` §4.2–4.3 and the `v0.1.0` tag/release for
+the full normative text.
