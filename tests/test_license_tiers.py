@@ -34,7 +34,17 @@ from scripts.validate_upstreams import tier_for_license
         # Unlisted / absent
         ("WTFPL", "unknown"),
         (None, "unknown"),
+        # Explicit single LicenseRef entry (LICENSE_POLICY.md §4.2) — not
+        # a general rule for LicenseRef-*, see test below.
+        ("LicenseRef-AMT-MTConnect", "careful"),
     ],
 )
 def test_tier_for_license(identifier, expected_tier):
     assert tier_for_license(identifier) == expected_tier
+
+
+def test_unlisted_license_ref_is_unknown():
+    """Only LicenseRef-AMT-MTConnect is explicitly mapped; any other
+    LicenseRef-* identifier must still fall through to 'unknown' — there
+    is no general rule for the LicenseRef- prefix."""
+    assert tier_for_license("LicenseRef-Teste") == "unknown"

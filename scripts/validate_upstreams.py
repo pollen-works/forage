@@ -67,6 +67,14 @@ DOC_LICENSE_TIERS = {
     "CC-BY-4.0": "allowed",
     "CC0-1.0": "allowed",
     "CC-BY-SA-4.0": "careful",
+    # Explicit, single entry for AMT's custom MTConnect specification
+    # license only — NOT a general rule for LicenseRef-* identifiers,
+    # which still fall through to "unknown" below. Classification is
+    # based on the clean-room analysis of what this specific license
+    # permits/forbids in decisions/mtconnect.md Facts §1 (verbatim-only,
+    # revocable, non-sublicensable copying), not merely on having found
+    # a license. See LICENSE_POLICY.md §4.2.
+    "LicenseRef-AMT-MTConnect": "careful",
 }
 
 VALID_TIERS = {"allowed", "careful", "banned", "unknown"}

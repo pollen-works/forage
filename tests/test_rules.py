@@ -122,6 +122,22 @@ def test_rule_7_uses_verified_over_declared(schema):
     assert errors == []
 
 
+def test_rule_7_license_ref_amt_mtconnect_passes_as_careful(schema):
+    entry = make_entry(
+        name="MTConnect",
+        tier="careful",
+        status="approved",
+        clean_room="required",
+        license={
+            "declared": None,
+            "verified": "LicenseRef-AMT-MTConnect",
+            "notes": "See decisions/mtconnect.md.",
+        },
+    )
+    errors = errors_for(entry, schema)
+    assert errors == []
+
+
 def test_rule_7_uses_declared_when_not_yet_verified(schema):
     entry = make_entry(
         tier="allowed",
