@@ -141,12 +141,22 @@
   license:
     declared: Apache-2.0
     verified: Apache-2.0
-    verified_at: "2026-10-15"
+    verified_at: "2026-10-17"
     notes: >-
       Confirmed from the LICENSE file at
       github.com/united-manufacturing-hub/united-manufacturing-hub
       (Apache License 2.0 text). Not inspected folder-by-folder for
-      vendored code under a different license.
+      vendored code under a different license. Separately re-verified on
+      2026-10-17: the documentation/data-model site's own repository
+      (github.com/united-manufacturing-hub/umh.docs.umh.app) was checked
+      independently (not assumed to share the code repo's license) and
+      its LICENSE file also reads Apache License 2.0, by direct
+      inspection. Code and docs/materials happen to carry the same
+      license here, but this was verified separately for each, not
+      presumed. See decisions/umh.md Facts §1 for both URLs. This does
+      not cover UMH's name/logo/trademarks, nor the third-party
+      Weihenstephan Standard that UMH's docs describe (not independently
+      verified; see decisions/umh.md).
   tier: allowed
   status: approved
   targets:
@@ -165,31 +175,50 @@
   kind: reference
   license:
     declared: null
-    verified: null
-    verified_at: null
+    verified: "LicenseRef-AMT-MTConnect"
+    verified_at: "2026-10-17"
     notes: >-
-      The MTConnect standard has no single canonical repository: the
-      mtconnect GitHub organization hosts ~80 tool/adapter repositories
-      with no central "spec" repo carrying one clear license for the
-      standard text itself. Left unverified rather than guessing which
-      repository (or its license) represents the standard.
-  tier: unknown
-  status: pending
+      The mtconnect GitHub organization still has no single canonical
+      spec repository (confirmed again 2026-10-17 via the GitHub API:
+      the `documentation` repo that feeds docs.mtconnect.org carries no
+      detected LICENSE file). Per the amended task instructions, checked
+      the terms published by the MTConnect Institute for the STANDARD
+      DOCUMENT itself instead: page i of "MTConnect Standard Part 1.0 -
+      Overview and Fundamentals" v1.8.0
+      (https://docs.mtconnect.org/MTConnect_Part_1-0-Overview_and_Fundamentals_1-8-0.pdf)
+      was fetched and read directly. It carries an explicit AMT
+      copyright notice and a named but non-SPDX license grant:
+      non-exclusive, non-transferable, REVOCABLE, non-sublicensable,
+      verbatim-only (no modifications) reproduction/redistribution. This
+      is not a CC license, so `verified` uses the SPDX `LicenseRef-`
+      convention for an out-of-catalog license
+      (`LicenseRef-AMT-MTConnect`) rather than an invented SPDX id. This
+      license covers the PROSE STANDARD TEXT only — it is explicitly
+      separate from, and does not apply to, the Apache-2.0/MIT licenses
+      on MTConnect code repositories (e.g. mtconnect/schema,
+      mtconnect/cppagent), which were not relied on for this
+      classification. Full details, including what the grant
+      permits/forbids, in decisions/mtconnect.md Facts §1.
+  tier: careful
+  status: approved
   targets:
     - protocol
   clean_room: required
   watch: >-
-    Identify the authoritative source (and its license) for the MTConnect
-    standard text before any further review; new standard versions.
-  last_reviewed_version: null
-  reviewed_at: "2026-10-15"
+    Locate and review the full text of the "MTConnect Specification
+    Implementer License Agreement" / "MTConnect Intellectual Property
+    Policy and Agreement" referenced on the same page (only their
+    existence was found, not their text) — relevant only if Pollen ever
+    moves beyond kind: reference toward implementing/claiming MTConnect
+    conformance. New standard versions.
+  last_reviewed_version: "Part 1.0 Overview and Fundamentals, v1.8.0 (2021-09-06)"
+  reviewed_at: "2026-10-17"
   notes: >-
-    Still pending as of 2026-10-15 — license could not be located/verified.
-    PENDING: clean_room is set to 'required' only as a provisional
-    safeguard per LICENSE_POLICY.md §8.1, because tier is still
-    'unknown' (rule 9) — it is NOT a substitute for verifying the
-    license. Once the authoritative license is identified, tier MUST be
-    reassessed per §4, and clean_room MUST be reassessed with it: it may
-    drop to not_required (if the license lands in an allowed/careful
-    use that doesn't require copying), stay required, or become
-    followed only if the clean-room process in §8.2 was actually run.
+    Approved by Gabriel Henrique da Silva on 2026-10-17 as tier: careful,
+    kind: reference only — no MTConnect specification text, tables, or
+    names are copied literally into Pollen repositories, only ideas
+    described in our own words (see decisions/mtconnect.md). clean_room
+    stays required per LICENSE_POLICY.md §8.1 (any copying/adaptation of
+    careful-tier material requires it); see decisions/mtconnect.md for
+    why the license's revocability means Pollen does not depend on it for
+    anything essential.
