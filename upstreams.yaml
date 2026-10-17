@@ -3,7 +3,7 @@
 # Schema: schemas/upstream.schema.json
 # Policy: LICENSE_POLICY.md
 #
-# Seed set: upstreams tracked by pollen-protocol (all kind: reference —
+# Seed set: upstreams tracked by protocol (all kind: reference —
 # ideas/architecture only, no code copied).
 
 - name: CloudEvents
@@ -19,7 +19,8 @@
   tier: allowed
   status: approved
   targets:
-    - pollen-protocol
+    - protocol
+  clean_room: not_required
   watch: >-
     New spec major/minor versions; changes to the MQTT protocol binding
     (currently WIP) and to the CloudEvents extension attribute registry.
@@ -27,7 +28,7 @@
   reviewed_at: "2026-10-15"
   notes: >-
     Approved by Gabriel Henrique da Silva on 2026-10-15. Adopted as the
-    base of the pollen-protocol v0.1 envelope. See decisions/cloudevents.md.
+    base of the protocol v0.1 envelope. See decisions/cloudevents.md.
 
 - name: Sparkplug
   url: https://github.com/eclipse-sparkplug/sparkplug
@@ -43,10 +44,11 @@
   tier: careful
   status: approved
   targets:
-    - pollen-protocol
+    - protocol
+  clean_room: not_required
   watch: >-
     New major Sparkplug version; changes to topic namespace structure,
-    birth/death certificate semantics, or payload schema that pollen-hive
+    birth/death certificate semantics, or payload schema that hive
     might want to interoperate with.
   last_reviewed_version: v3.0.0
   reviewed_at: "2026-10-15"
@@ -72,7 +74,8 @@
   tier: allowed
   status: approved
   targets:
-    - pollen-protocol
+    - protocol
+  clean_room: not_required
   watch: >-
     New major convention version (currently v5.0.0) affecting topic
     structure, device lifecycle states, or discovery semantics.
@@ -95,10 +98,11 @@
   tier: allowed
   status: approved
   targets:
-    - pollen-protocol
+    - protocol
+  clean_room: not_required
   watch: >-
     New major spec version; changes to MQTT bindings and to how channels/
-    operations are modeled, relevant to documenting pollen-protocol's own
+    operations are modeled, relevant to documenting protocol's own
     API surface.
   last_reviewed_version: v3.1.0
   reviewed_at: "2026-10-15"
@@ -120,10 +124,11 @@
   tier: allowed
   status: approved
   targets:
-    - pollen-protocol
+    - protocol
+  clean_room: not_required
   watch: >-
     Changes to the core/validation vocabulary draft used as the basis for
-    schemas/upstream.schema.json and any schema in pollen-protocol.
+    schemas/upstream.schema.json and any schema in protocol.
   last_reviewed_version: main@ceb199c (2026-10-14)
   reviewed_at: "2026-10-15"
   notes: >-
@@ -145,7 +150,8 @@
   tier: allowed
   status: approved
   targets:
-    - pollen-protocol
+    - protocol
+  clean_room: not_required
   watch: >-
     Architecture changes to their Unified Namespace (UNS) approach and
     MQTT/Kafka bridging patterns.
@@ -170,7 +176,8 @@
   tier: unknown
   status: pending
   targets:
-    - pollen-protocol
+    - protocol
+  clean_room: required
   watch: >-
     Identify the authoritative source (and its license) for the MTConnect
     standard text before any further review; new standard versions.
@@ -178,3 +185,11 @@
   reviewed_at: "2026-10-15"
   notes: >-
     Still pending as of 2026-10-15 — license could not be located/verified.
+    PENDING: clean_room is set to 'required' only as a provisional
+    safeguard per LICENSE_POLICY.md §8.1, because tier is still
+    'unknown' (rule 9) — it is NOT a substitute for verifying the
+    license. Once the authoritative license is identified, tier MUST be
+    reassessed per §4, and clean_room MUST be reassessed with it: it may
+    drop to not_required (if the license lands in an allowed/careful
+    use that doesn't require copying), stay required, or become
+    followed only if the clean-room process in §8.2 was actually run.

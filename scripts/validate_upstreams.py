@@ -20,11 +20,16 @@ DEFAULT_REGISTRY_PATH = REPO_ROOT / "upstreams.yaml"
 
 # Rule 6: single source of truth for known Pollen repositories.
 KNOWN_POLLEN_REPOS = {
-    "pollen-protocol",
-    "pollen-collector",
-    "pollen-link",
-    "pollen-vision",
-    "pollen-hive",
+    "protocol",
+    "forage",
+    "collector",
+    "link",
+    "vision",
+    "hive",
+    "infra",
+    "docs",
+    "website",
+    "pruma",
 }
 
 # LICENSE_POLICY.md §4.1 — software/code license tiers.
@@ -166,17 +171,17 @@ def check_rule_4(entry: dict[str, Any], name: str) -> list[str]:
 
 
 def check_rule_5(entry: dict[str, Any], name: str) -> list[str]:
-    """Rule 5: targets including pollen-collector requires kind dependency,
+    """Rule 5: targets including collector requires kind dependency,
     or kind code-source with tier allowed."""
     targets = entry.get("targets") or []
-    if "pollen-collector" not in targets:
+    if "collector" not in targets:
         return []
     kind = entry.get("kind")
     tier = entry.get("tier")
     ok = kind == "dependency" or (kind == "code-source" and tier == "allowed")
     if not ok:
         return [
-            f"{name}: rule 5 violated — targets include 'pollen-collector', so kind "
+            f"{name}: rule 5 violated — targets include 'collector', so kind "
             f"must be 'dependency' or 'code-source' with tier 'allowed' "
             f"(got kind='{kind}', tier='{tier}')."
         ]
@@ -213,6 +218,37 @@ def check_rule_7(entry: dict[str, Any], name: str) -> list[str]:
     return []
 
 
+def check_rule_8(entry: dict[str, Any], name: str) -> list[str]:
+    """Rule 8: tier banned requires clean_room to be 'required' or 'followed'
+    (LICENSE_POLICY.md §8). A banned-tier reference may only exist through
+    the clean-room process; it MUST NOT be 'not_required'."""
+    if entry.get("tier") != "banned":
+        return []
+    clean_room = entry.get("clean_room")
+    if clean_room not in ("required", "followed"):
+        return [
+            f"{name}: rule 8 violated — tier 'banned' requires clean_room to be "
+            f"'required' or 'followed', got clean_room='{clean_room}'."
+        ]
+    return []
+
+
+def check_rule_9(entry: dict[str, Any], name: str) -> list[str]:
+    """Rule 9: tier unknown requires clean_room other than 'not_required'
+    (LICENSE_POLICY.md §8). Until the license is identified, the upstream
+    MUST be treated as potentially restricted; clean_room records the
+    provisional stance until the tier is reassessed."""
+    if entry.get("tier") != "unknown":
+        return []
+    if entry.get("clean_room") == "not_required":
+        return [
+            f"{name}: rule 9 violated — tier 'unknown' MUST NOT have "
+            f"clean_room 'not_required' until the license is verified and "
+            f"the tier reassessed."
+        ]
+    return []
+
+
 RULE_CHECKS = [
     check_rule_1,
     check_rule_2,
@@ -221,6 +257,8 @@ RULE_CHECKS = [
     check_rule_5,
     check_rule_6,
     check_rule_7,
+    check_rule_8,
+    check_rule_9,
 ]
 
 

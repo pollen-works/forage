@@ -21,8 +21,23 @@ tracking, and any tradeoffs considered.>
 
 ## Affected repositories
 
-- <pollen-repo-1>
-- <pollen-repo-2>
+- <repo-1>
+- <repo-2>
+
+## Clean room
+
+See LICENSE_POLICY.md §8. Fill this in even when `applicable: no`, so the
+analysis is documented, not just the conclusion.
+
+- **Applicable**: <yes / no>
+- **Upstream consulted**: <name, matching `upstreams.yaml`>
+- **Idea, in our own words**: <describe the idea/design being reused —
+  NO code, copied pseudocode, or literal excerpts from restricted
+  sources>
+- **Date**: <YYYY-MM-DD>
+- **Who studied**: <name>
+- **Who implemented**: <name>
+- **Process followed**: <yes / no / not applicable>
 
 ## Notes
 

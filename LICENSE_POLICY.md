@@ -58,6 +58,9 @@ into `verified` without that check.
 | `careful` | MPL-2.0, LGPL-2.1, LGPL-3.0, EPL-2.0 |
 | `banned` | GPL (any version), AGPL (any version), SSPL, BUSL, Elastic License, Commons Clause, "fair-code" licenses (e.g. the Sustainable Use License used by n8n), and **no license at all** (absence of a license means all rights reserved) |
 
+Copying or adapting `careful`-tier code, and any reference to `banned`-tier
+material, is governed by the clean-room process in §8.
+
 ### 4.2 Documentation and specification licenses
 
 Some upstreams are not software but documents (standards, specifications,
@@ -75,6 +78,11 @@ documentation or a specification (e.g. a convention repository whose
 `LICENSE.md` covers the written text). It does not apply to source code
 inside the same repository, which MUST be evaluated against the table in
 §4.1 if it is tracked as `dependency` or `code-source`.
+
+Copying or adapting text under a `banned`-tier documentation license is
+also governed by the clean-room process in §8: the ideas may be studied
+and recorded in our own words, but the text itself MUST NOT be copied or
+adapted.
 
 ### 4.3 Unknown tier
 
@@ -114,7 +122,7 @@ and the rule number.
    and a non-empty justification in `license.notes`.
 4. A project MUST NOT have `status: approved` while `license.verified` is
    `null`. Nothing may be approved on the strength of an unverified claim.
-5. A project whose `targets` includes `pollen-collector` (firmware
+5. A project whose `targets` includes `collector` (firmware
    distributed together with the hardware) MUST be either `kind:
    dependency` or `kind: code-source` with `tier: allowed`. Code that ships
    on-device carries the least tolerance for license risk.
@@ -125,8 +133,103 @@ and the rule number.
    verified, with `license.declared`) according to the tables in §4. A
    license that does not appear in either table MUST be `unknown`
    (§4.3), never guessed into an adjacent tier.
+8. A project with `tier: banned` MUST have `clean_room` set to `required`
+   or `followed`. It MUST NOT be `not_required`: a banned-tier upstream
+   can only exist in the registry as a clean-room reference.
+9. A project with `tier: unknown` MUST NOT have `clean_room:
+   not_required`. Until the license is verified, the upstream MUST be
+   treated as potentially restricted — see §8.1.
 
-## 8. AI analyzes, a human decides
+## 8. Clean-room process
+
+The clean-room process separates three activities that MUST NOT be
+collapsed into one: **learning** an idea from an upstream, **reusing**
+an upstream's implementation, and **creating** an independent
+implementation. It defines how a `banned`-tier upstream can still be
+referenced safely, and when copying or adapting `careful`-tier code
+requires the same separation.
+
+### 8.1 When required
+
+- `tier: banned` — the upstream MUST NEVER be used as a dependency or as
+  a source of copied code or text. It MAY be referenced, but ONLY
+  through the clean-room process below.
+- `tier: careful` — plain reference and use as an unmodified dependency
+  follow the existing approval rules (§7 rules 3 and 7); they do not by
+  themselves require clean room. Any copying or adaptation of
+  `careful`-tier code REQUIRES clean room.
+- `tier: unknown` — the license has not been verified, so the upstream
+  MUST be treated as potentially restricted. `clean_room` MUST NOT be
+  `not_required` (§7 rule 9) until the license is identified and the
+  tier is reassessed per §4; clean room is a provisional safeguard here,
+  not a substitute for finishing the license verification in §3.
+- The requirement depends on the **intended use** (is the upstream's
+  code or text being copied or adapted?), not only on the license tier.
+  Each decision in `decisions/` that relies on a restricted upstream
+  MUST record whether clean room applies, even when the upstream entry
+  itself is `not_required` for a plain reference use (see §8.7).
+
+### 8.2 Steps
+
+1. **Study** the upstream: read its code, text, or specification.
+2. **Record** the ideas in `decisions/`, in our own words. The record
+   MUST NOT contain code, pseudocode, or verbatim excerpts from the
+   upstream.
+3. **Implement** from the decision record only, without the upstream's
+   code or text open.
+4. **Record** in the decision that the process was followed: date, who
+   studied, who implemented.
+
+### 8.3 High-risk cases
+
+High-risk cases — for example, reimplementing an entire driver or
+protocol stack — SHOULD use two different people for study and
+implementation, or a formal legal review. One person studying the
+upstream and then implementing from their own notes is a weaker
+separation than a formal clean room with independent participants, and
+SHOULD be reserved for lower-risk cases.
+
+### 8.4 AI assistants
+
+A session (human or AI) that read restricted upstream code or text MUST
+NOT write the independent implementation. Implementation MUST start in
+a new session, from the decision record alone — the upstream's own
+material MUST NOT be open in that session.
+
+### 8.5 What the validator checks vs. what evidences the process
+
+The validator only checks the **declared** classification: that
+`clean_room` is set, and that it is consistent with `tier` (§7 rules 8
+and 9). It cannot verify that the process in §8.2 was actually followed.
+The evidence that it was followed is the decision record in
+`decisions/` (§8.2 step 4, §8.7).
+
+### 8.6 Disclaimer
+
+This is an engineering practice intended to reduce copyright risk when
+referencing restricted upstreams. It is **not legal advice** and is not
+a legal guarantee of non-infringement. See §10.
+
+### 8.7 Decision records MUST document clean room
+
+Any decision in `decisions/` that relies on a restricted (`banned` or
+`careful`) upstream MUST fill in that record's "Clean room" section
+(see `decisions/_template.md`), even when the conclusion is that clean
+room does not apply (`applicable: no`). The analysis MUST always be
+documented, not just the conclusion.
+
+### 8.8 Failure path
+
+If the clean-room process was not actually followed, `clean_room` MUST
+NOT be set to `followed` — at most `required` (applies, but pending). If
+the person or AI session that would implement has already seen the
+restricted upstream's code or text, the work MUST stop for review before
+proceeding; a different path MUST be chosen (e.g. a different person
+implements, or legal review). Opening a new session does not undo a
+person's prior exposure to the restricted material — only a person who
+has not studied it may implement independently.
+
+## 9. AI analyzes, a human decides
 
 An AI assistant MAY research a license, propose a tier, and draft a
 registry entry. **No license tier is finalized, no entry's `status` is set
@@ -135,7 +238,7 @@ repository without explicit human review and sign-off.** AI-proposed values
 MUST remain `status: pending` until a named human reviewer approves them in
 `upstreams.yaml` and/or a decision record under `decisions/`.
 
-## 9. Not legal advice
+## 10. Not legal advice
 
 This policy is a conservative engineering practice adopted by Pollen to
 reduce license risk. It is deliberately stricter than what the law may

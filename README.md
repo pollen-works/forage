@@ -10,7 +10,7 @@ This repository holds the license policy, the registry of tracked
 upstreams, and the history of decisions made about them. It does **not**
 monitor upstreams automatically, open issues in product repositories, or
 run any AI-assisted analysis — see [LICENSE_POLICY.md](LICENSE_POLICY.md)
-§8 for why: an AI may propose, but a human decides.
+§9 for why: an AI may propose, but a human decides.
 
 ## Structure
 
