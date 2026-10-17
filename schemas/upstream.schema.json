@@ -12,7 +12,8 @@
     "license",
     "tier",
     "status",
-    "targets"
+    "targets",
+    "clean_room"
   ],
   "properties": {
     "name": {
@@ -70,6 +71,11 @@
       "minItems": 1,
       "uniqueItems": true,
       "description": "Pollen repositories that this upstream is relevant to."
+    },
+    "clean_room": {
+      "type": "string",
+      "enum": ["not_required", "required", "followed"],
+      "description": "Whether the clean-room process (LICENSE_POLICY.md §8) applies to this upstream, and its status: not_required (no copying/adaptation of restricted material), required (applies but not yet completed), or followed (completed, per the linked decision record)."
     },
     "watch": {
       "type": ["string", "null"],

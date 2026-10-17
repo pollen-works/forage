@@ -80,7 +80,7 @@ def test_rule_5_collector_target_requires_dependency_or_allowed_code_source(sche
     entry = make_entry(
         kind="reference",
         tier="allowed",
-        targets=["pollen-collector"],
+        targets=["collector"],
     )
     errors = errors_for(entry, schema)
     assert any("rule 5" in e for e in errors)
@@ -90,14 +90,14 @@ def test_rule_5_collector_target_allows_allowed_code_source(schema):
     entry = make_entry(
         kind="code-source",
         tier="allowed",
-        targets=["pollen-collector"],
+        targets=["collector"],
     )
     errors = errors_for(entry, schema)
     assert errors == []
 
 
 def test_rule_6_unknown_target_repository(schema):
-    entry = make_entry(targets=["pollen-nonexistent"])
+    entry = make_entry(targets=["nonexistent"])
     errors = errors_for(entry, schema)
     assert any("rule 6" in e for e in errors)
 
@@ -127,6 +127,67 @@ def test_rule_7_uses_declared_when_not_yet_verified(schema):
         tier="allowed",
         status="pending",
         license={"declared": "Apache-2.0", "verified": None, "verified_at": None},
+    )
+    errors = errors_for(entry, schema)
+    assert errors == []
+
+
+def test_rule_8_banned_missing_clean_room_is_rejected(schema):
+    entry = make_entry(
+        kind="reference",
+        tier="banned",
+        license={"declared": "GPL-3.0-or-later", "verified": "GPL-3.0-or-later"},
+    )
+    del entry["clean_room"]
+    errors = errors_for(entry, schema)
+    assert any("schema violation" in e for e in errors)
+
+
+def test_clean_room_invalid_value_is_rejected(schema):
+    entry = make_entry(clean_room="maybe")
+    errors = errors_for(entry, schema)
+    assert any("schema violation" in e for e in errors)
+
+
+def test_rule_8_banned_with_not_required_clean_room_is_rejected(schema):
+    entry = make_entry(
+        kind="reference",
+        tier="banned",
+        license={"declared": "GPL-3.0-or-later", "verified": "GPL-3.0-or-later"},
+        clean_room="not_required",
+    )
+    errors = errors_for(entry, schema)
+    assert any("rule 8" in e for e in errors)
+
+
+def test_rule_8_banned_with_required_clean_room_passes(schema):
+    entry = make_entry(
+        kind="reference",
+        tier="banned",
+        license={"declared": "GPL-3.0-or-later", "verified": "GPL-3.0-or-later"},
+        clean_room="required",
+    )
+    errors = errors_for(entry, schema)
+    assert errors == []
+
+
+def test_rule_9_unknown_tier_with_not_required_clean_room_is_rejected(schema):
+    entry = make_entry(
+        tier="unknown",
+        status="pending",
+        license={"declared": None, "verified": None, "verified_at": None},
+        clean_room="not_required",
+    )
+    errors = errors_for(entry, schema)
+    assert any("rule 9" in e for e in errors)
+
+
+def test_rule_9_unknown_tier_with_required_clean_room_passes(schema):
+    entry = make_entry(
+        tier="unknown",
+        status="pending",
+        license={"declared": None, "verified": None, "verified_at": None},
+        clean_room="required",
     )
     errors = errors_for(entry, schema)
     assert errors == []
