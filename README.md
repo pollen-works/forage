@@ -1,2 +1,2 @@
-# pollen-forage
-Pollen forage: open source upstream tracking and license policy for Pollen projects
+# forage
+Open source upstream tracking and license policy for Pollen projects
