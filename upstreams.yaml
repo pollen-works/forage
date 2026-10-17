@@ -175,7 +175,7 @@
   kind: reference
   license:
     declared: null
-    verified: "MTConnect Specification and Materials License (custom AMT grant; non-SPDX)"
+    verified: "LicenseRef-AMT-MTConnect"
     verified_at: "2026-10-17"
     notes: >-
       The mtconnect GitHub organization still has no single canonical
@@ -190,18 +190,17 @@
       copyright notice and a named but non-SPDX license grant:
       non-exclusive, non-transferable, REVOCABLE, non-sublicensable,
       verbatim-only (no modifications) reproduction/redistribution. This
-      is not a CC license and does not match any identifier in
-      LICENSE_POLICY.md §4.1/§4.2, so `verified` records a description
-      rather than an SPDX id and `tier` stays `unknown` per §4.3 (must
-      not be guessed into an adjacent tier). This license covers the
-      PROSE STANDARD TEXT only — it is explicitly separate from, and
-      does not apply to, the Apache-2.0/MIT licenses on MTConnect code
-      repositories (e.g. mtconnect/schema, mtconnect/cppagent), which
-      were not relied on for this classification. Full details,
-      including what the grant permits/forbids, in
-      decisions/mtconnect.md Facts §1.
-  tier: unknown
-  status: pending
+      is not a CC license, so `verified` uses the SPDX `LicenseRef-`
+      convention for an out-of-catalog license
+      (`LicenseRef-AMT-MTConnect`) rather than an invented SPDX id. This
+      license covers the PROSE STANDARD TEXT only — it is explicitly
+      separate from, and does not apply to, the Apache-2.0/MIT licenses
+      on MTConnect code repositories (e.g. mtconnect/schema,
+      mtconnect/cppagent), which were not relied on for this
+      classification. Full details, including what the grant
+      permits/forbids, in decisions/mtconnect.md Facts §1.
+  tier: careful
+  status: approved
   targets:
     - protocol
   clean_room: required
@@ -211,18 +210,15 @@
     Policy and Agreement" referenced on the same page (only their
     existence was found, not their text) — relevant only if Pollen ever
     moves beyond kind: reference toward implementing/claiming MTConnect
-    conformance. New standard versions; whether LICENSE_POLICY.md should
-    eventually add a table entry for this custom document-license shape.
+    conformance. New standard versions.
   last_reviewed_version: "Part 1.0 Overview and Fundamentals, v1.8.0 (2021-09-06)"
   reviewed_at: "2026-10-17"
   notes: >-
-    Still status: pending as of 2026-10-17 pending human sign-off per
-    LICENSE_POLICY.md §9 (AI proposes, human decides) — the license text
-    itself has now been located and read (see license.notes and
-    decisions/mtconnect.md), it is simply not SPDX-cataloged. tier stays
-    `unknown` and clean_room stays `required` (LICENSE_POLICY.md §8.1,
-    §7 rule 9): a human reviewer must decide whether this custom,
-    revocable, verbatim-only grant is acceptable for Pollen's
-    kind: reference use before status can move to approved. See
-    decisions/mtconnect.md for the full research record and PROPOSED
-    (unapproved) protocol step 2 recommendations.
+    Approved by Gabriel Henrique da Silva on 2026-10-17 as tier: careful,
+    kind: reference only — no MTConnect specification text, tables, or
+    names are copied literally into Pollen repositories, only ideas
+    described in our own words (see decisions/mtconnect.md). clean_room
+    stays required per LICENSE_POLICY.md §8.1 (any copying/adaptation of
+    careful-tier material requires it); see decisions/mtconnect.md for
+    why the license's revocability means Pollen does not depend on it for
+    anything essential.

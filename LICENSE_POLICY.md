@@ -70,8 +70,15 @@ table governs them:
 | Tier | Licenses |
 |---|---|
 | `allowed` | CC-BY-4.0, CC0-1.0 |
-| `careful` | CC-BY-SA-4.0 |
+| `careful` | CC-BY-SA-4.0, `LicenseRef-AMT-MTConnect` (the Association For Manufacturing Technology's own license for the MTConnect specification: a non-exclusive, non-transferable, **revocable**, non-sublicensable grant to reproduce/redistribute the specification verbatim, without modification. `careful` because it is more restrictive than any cataloged permissive or CC license — reuse is reference-only, under the clean-room process, and does not rely on the grant for anything essential given it is revocable. See `decisions/mtconnect.md`.) |
 | `banned` (for copying or adapting text) | CC-BY-NC-* (any NonCommercial variant), CC-BY-ND-* (any NoDerivatives variant) |
+
+Non-cataloged licenses identified with the SPDX `LicenseRef-` convention
+are `unknown` by default (§4.3) unless explicitly listed above after a
+documented clean-room analysis of that specific license's terms (see
+`decisions/`); finding and reading a license is not by itself grounds for
+a tier above `unknown` — the classification must rest on what the
+license's terms actually permit and forbid.
 
 This table applies when the upstream's licensed material is itself
 documentation or a specification (e.g. a convention repository whose

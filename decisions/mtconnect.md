@@ -6,8 +6,8 @@
   Fundamentals, Version 1.8.0 (published 2021-09-06); Parts 2.0
   (Components/DataItems) and 3.0 (Streams) consulted for the same
   version family
-- **Decided by**: pending — see "Decision" below. This file documents
-  research only; Gabriel Henrique da Silva has not yet signed off.
+- **Decided by**: Gabriel Henrique da Silva (2026-10-17) — license
+  classification and the design recommendations below are both approved.
 
 ## What changed
 
@@ -20,15 +20,16 @@ protocol step 2 research questions for MTConnect specifically.
 
 ## Decision
 
-investigate
+adopt — as `kind: reference` only. No MTConnect specification text,
+tables, or names are copied literally into Pollen repositories; only
+ideas, described in our own words, are reused.
 
-`tier` stays `unknown` (the license found does not match any identifier
-in `LICENSE_POLICY.md` §4 tables — see Facts §1), so per §4.3 it must not
-be guessed into an adjacent tier. `clean_room` stays `required`. `status`
-stays `pending`: a human reviewer still needs to decide whether this
-custom license is acceptable for Pollen's reference-only use (it does
-look compatible — verbatim reproduction is allowed for reference — but
-§9 reserves that call for a human).
+`tier` is `careful`, under the explicit single `LicenseRef-AMT-MTConnect`
+entry added to `LICENSE_POLICY.md` §4.2 and to the validator's
+`DOC_LICENSE_TIERS` (see Facts §1 for the analysis this classification
+rests on). `clean_room` stays `required` — `careful`-tier material
+requires it for any copying/adaptation (`LICENSE_POLICY.md` §8.1).
+`status` is `approved` (Gabriel Henrique da Silva, 2026-10-17).
 
 ## Justification
 
@@ -43,10 +44,24 @@ look compatible — verbatim reproduction is allowed for reference — but
   schema/agent software, not the prose standard text, and are not what
   Forage is evaluating here. `LICENSE_POLICY.md` §4.2 applies to the
   document, and Apache-2.0 on a code repo does not transfer to it.
-- Because the license is custom (not an SPDX identifier in either §4.1 or
-  §4.2's table), `tier: unknown` is the only policy-compliant
-  classification per §4.3 — it must not be rounded up to `allowed` just
-  because the terms look permissive for reference use.
+- Because the license is custom, it is identified with the SPDX
+  `LicenseRef-` convention (`LicenseRef-AMT-MTConnect`) rather than an
+  invented SPDX id, and classified `careful` — not `allowed` — because
+  it is materially more restrictive than any cataloged permissive or
+  CC license (no modification, revocable, non-sublicensable). This is a
+  single, explicit table entry for this one license, not a general rule
+  for `LicenseRef-*` identifiers: any other `LicenseRef-*` value still
+  falls through to `unknown` (see `tests/test_license_tiers.py`).
+- **Why the revocability does not block adoption**: the grant can be
+  revoked by AMT at any time, so Pollen does not rely on it for anything
+  essential — `kind: reference` means Forage only studies the standard's
+  ideas (described in our own words, per Facts §2–§5) to inform
+  pollen-protocol's own, independently-implemented design. If the grant
+  were revoked tomorrow, nothing Pollen ships would stop functioning or
+  become unlicensed, because no MTConnect text, schema, or code is
+  copied into any Pollen repository — only the already-recorded ideas in
+  this decision file, which do not depend on the license continuing to
+  exist.
 
 ## Affected repositories
 
@@ -55,7 +70,7 @@ look compatible — verbatim reproduction is allowed for reference — but
 ## Clean room
 
 See `LICENSE_POLICY.md` §8. Filled in per §8.7/§8.1 because `tier` is
-`unknown`.
+`careful` and this record relies on the upstream for ideas.
 
 - **Applicable**: yes
 - **Upstream consulted**: MTConnect (specification documents at
@@ -202,45 +217,53 @@ stated design stance, not a Pollen inference.
   separate per-event "origin" field — consistent with "declared once per
   device" rather than repeated per event.
 
-## Recommendation for protocol step 2 (PROPOSTA)
+## Design decisions for protocol step 2 (APPROVED by Gabriel Henrique da Silva, 2026-10-17)
 
-Not a decision — for Gabriel's review.
+These are design decisions for a future pollen-protocol implementation
+session to follow — not implemented here (no pollen-protocol code was
+touched; see Clean room, §8.4 above, on why that must be a separate
+session).
 
 - Model machine state and "is something wrong" as **two independent
   fields** in the step-2 state-change event (e.g. a running/stopped-type
   state plus a separate fault/condition signal that can be present at
   the same time), following MTConnect's Execution/Condition split
   (Facts §2–§3) rather than UMH's single enum
-  (`decisions/umh.md` Facts §3). This directly answers the brief's
-  "falha é um estado ou uma condição separada" question: **separate**,
-  per this evidence.
-- For machine state values observable by a simple digital-signal
-  collector or PLC without business interpretation: prefer a small,
-  closed set describing only what a digital input/PLC register can
-  attest (running / stopped / unknown-at-startup), not UMH's
-  cause-of-stop taxonomy (jam, microstop, operator interaction) — those
-  require interpretation a bare collector cannot do. This mirrors
-  MTConnect's Availability (connection up/down) + Execution (running
-  state) split, kept deliberately coarse.
-- For production counts: record **both** an incremental delta per event
-  and let the collector-side implementation decide whether to also track
-  a cumulative value, but do **not** have pollen-protocol's agent-side
-  compute/interpret counts — only pass through what the source
-  (PLC/controller) itself reports, mirroring MTConnect's PartCount rule
-  (Facts §2, §4). Adopt the sequence-number + instance-id pattern (Facts
-  §5) — conceptually, not MTConnect's literal field names — to let a
-  consumer distinguish "collector restarted" from "we missed events."
-  pollen-protocol already has a `seq` extension attribute
-  (`decisions/cloudevents.md`); this suggests pairing it with a
-  per-collector "instance" identifier that changes on restart, reusing
-  the same idea `seq` was built from, rather than inventing a new
-  mechanism.
+  (`decisions/umh.md` Facts §3). Answers the brief's "falha é um estado
+  ou uma condição separada" question: **separate**.
+- Machine-state values observable by a simple digital-signal collector
+  or PLC without business interpretation: exactly three —
+  **running, stopped, unknown** — not UMH's cause-of-stop taxonomy
+  (jam, microstop, operator interaction), which requires interpretation
+  a bare collector cannot do. This mirrors MTConnect's deliberately
+  coarse Execution values.
+- **Collector offline/unreachable is explicitly NOT a machine-state
+  value.** It is connectivity information about the collector itself,
+  not an observation about the machine — mirrors MTConnect's separate
+  Availability axis (Facts §2–§3), but is addressed as the collector's
+  own online/offline status (`device.status`), via an MQTT Last Will and
+  Testament or equivalent, to be designed in protocol step 3, not as a
+  fourth value squeezed into the step-2 machine-state enum.
+- Production counts: a count event carries **`count >= 1`** (an
+  increment — the event represents one or more units produced since the
+  last count event), mirroring MTConnect's rule that the agent/collector
+  must not compute or interpret counts (Facts §2, §4) — it only passes
+  through what the source reports. When the source (PLC/controller)
+  additionally exposes a running cumulative counter, that value goes in
+  a **separate, optional** field alongside the increment — never in
+  place of it, since not every source has one.
+- Use **`seq` + a per-collector boot id** to let a consumer distinguish
+  "collector restarted" from "we missed events," conceptually adapting
+  MTConnect's sequence-number + `instanceId` pattern (Facts §5) — not
+  its literal field names. pollen-protocol already has a `seq` extension
+  attribute (`decisions/cloudevents.md`); pairing it with a boot id that
+  changes on every collector restart reuses that existing mechanism
+  instead of inventing a new one.
 - Declare device capabilities (what a given collector/device *can*
-  observe) **once**, at registration/connection time — not per event —
-  and use that declaration (not a per-event null) to distinguish "this
-  signal doesn't exist on this device" from "this signal exists but has
-  no value yet," per Facts §5 and matching the brief's exact framing of
-  that question.
+  observe) **once**, at device registration — not per event — and use
+  that declaration (not a per-event null) to distinguish "this signal
+  doesn't exist on this device" from "this signal exists but has no
+  value yet," per Facts §5.
 - Record data origin (which physical sensor/PLC tag/robot controller)
   **once per device/signal registration**, not repeated on every event —
   per Facts §5's probe-tree model and consistent with UMH's
@@ -249,16 +272,9 @@ Not a decision — for Gabriel's review.
 
 ## Notes
 
-- No XML samples, schema fragments, or literal sentences from the
-  MTConnect standard are reproduced in this file beyond the one directly
-  quoted license paragraph in Facts §1, which is quoted specifically
-  because recording a license's own text verbatim is the normal, expected
-  way to document a license (as already done for CloudEvents, Sparkplug,
-  etc. in this registry) — it is not spec *content* being reused.
-- Open item for Gabriel: whether `status: pending` should move to
-  `approved` given this custom license is now characterized (not just
-  "unverifiable"), and whether `tier: unknown` is acceptable to leave as
-  a permanent classification for a known-but-nonstandard license, or
-  whether the policy should eventually gain a third table for this kind
-  of custom "verbatim-only, revocable" document license. Both are policy
-  decisions, not research findings.
+No XML samples, schema fragments, or literal sentences from the
+MTConnect standard are reproduced in this file beyond the one directly
+quoted license paragraph in Facts §1, which is quoted specifically
+because recording a license's own text verbatim is the normal, expected
+way to document a license (as already done for CloudEvents, Sparkplug,
+etc. in this registry) — it is not spec *content* being reused.

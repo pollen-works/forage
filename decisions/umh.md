@@ -3,7 +3,7 @@
 - **Date**: 2026-10-17
 - **Upstream**: United Manufacturing Hub
 - **Version reviewed**: code repo `united-manufacturing-hub/united-manufacturing-hub` (last reviewed tag in `upstreams.yaml`: v0.44.43); docs repo `united-manufacturing-hub/umh.docs.umh.app` (default branch, pages under `/docs/legacy/datamodel*`, reviewed 2026-10-17)
-- **Decided by**: Gabriel Henrique da Silva (upstream classification in `upstreams.yaml`, approved 2026-10-15). The protocol-facing recommendations in this file are PROPOSALS pending his separate approval.
+- **Decided by**: Gabriel Henrique da Silva (upstream classification in `upstreams.yaml`, approved 2026-10-15; protocol-facing design decisions below approved 2026-10-17).
 
 ## What changed
 
@@ -140,29 +140,39 @@ appear to just publish to topic-specific channels as data becomes
 available. This is treated here as a documented absence, not a feature to
 adopt.
 
-## Recommendation for protocol step 2 (PROPOSTA)
+## Design decisions for protocol step 2 (APPROVED by Gabriel Henrique da Silva, 2026-10-17)
 
-Not a decision — for Gabriel's review.
+These are design decisions for a future pollen-protocol implementation
+session to follow — not implemented here (no pollen-protocol code was
+touched in this task).
 
-- Do **not** adopt UMH's single-axis state enum (Facts §3) as-is: it
+- UMH's single-axis state enum (Facts §3) is **not** adopted as-is: it
   conflates "running" with "why it's stopped," which forecloses
-  expressing "running but with an active warning" — a case the MTConnect
-  decision (see `decisions/mtconnect.md`) shows is useful to represent.
-  Treat this as a reason to prefer a model with a separate fault/condition
-  signal (see the MTConnect recommendation) over copying UMH's enum.
-- Consider UMH's `count`-message framing (Facts §2: one message per
-  production event, not a running total) as one input for the "contagem
-  incremental vs. acumulada" question — but note UMH's own docs leave the
-  collector-restart/lost-event distinction unresolved, so this alone does
-  not answer that question; MTConnect's sequence-number/instanceId
-  mechanism (`decisions/mtconnect.md`) is the stronger documented answer.
-- `originID`'s device-level (not sensor-level) granularity (Facts §4) is
-  an argument for recording origin/source **once per device registration**
-  in protocol's data model, rather than repeating full provenance in every
-  event — matches the question's framing of "declared once per device."
-  pollen-protocol would still need its own, finer-grained source field if
-  per-sensor/per-tag provenance is wanted, since UMH does not provide
-  that level of detail to borrow from.
+  expressing "running but with an active warning" — see
+  `decisions/mtconnect.md`'s approved design, which uses a separate
+  fault/condition signal instead.
+- UMH's `count`-message framing (Facts §2: one message per production
+  event, not a running total) matches the approved design in
+  `decisions/mtconnect.md` (`count >= 1` increment events). UMH's own
+  docs leave the collector-restart/lost-event distinction unresolved, so
+  that part follows MTConnect's sequence-number/instanceId idea
+  instead (`seq` + collector boot id, per `decisions/mtconnect.md`).
+- `originID`'s device-level (not sensor-level) granularity (Facts §4)
+  supports the approved decision to record origin/source **once per
+  device registration** (per `decisions/mtconnect.md`), not repeated on
+  every event. pollen-protocol would still need its own, finer-grained
+  source field if per-sensor/per-tag provenance is wanted, since UMH
+  does not provide that level of detail to borrow from.
+- **The Weihenstephan Standard is not used as a reference** for
+  pollen-protocol's step-2 design. UMH's own article adopts it without
+  naming its original authors/institution or license (Facts §1,
+  caveat), and Forage has not independently located or verified that
+  standard's license. Only UMH's own Apache-2.0-licensed description of
+  it (Facts §3) was read, and even that is not being copied — Pollen's
+  design instead follows the MTConnect-based split in
+  `decisions/mtconnect.md`. If the Weihenstephan Standard's own license
+  is identified and verified in a future review, this decision may be
+  revisited.
 
 ## Notes
 
