@@ -222,3 +222,74 @@
     careful-tier material requires it); see decisions/mtconnect.md for
     why the license's revocability means Pollen does not depend on it for
     anything essential.
+
+- name: ESP-IDF
+  url: https://github.com/espressif/esp-idf
+  kind: dependency
+  license:
+    declared: Apache-2.0
+    verified: Apache-2.0
+    verified_at: "2026-10-19"
+    notes: >-
+      Confirmed from the LICENSE file at github.com/espressif/esp-idf
+      (Apache License 2.0 text). The components collector actually links
+      against were checked individually, not assumed to inherit the root
+      license automatically: esp-mqtt (no longer bundled in the esp-idf
+      tree — now the separate repo espressif/esp-mqtt, pulled via the
+      Component Registry, own LICENSE verified independently, also
+      Apache-2.0), app_update (OTA), espcoredump (core dump), nvs_flash
+      (NVS), and esp_system's task watchdog/esp_reset_reason all carry no
+      component-specific LICENSE override and fall under the root
+      Apache-2.0. The precompiled Wi-Fi/Bluetooth/PHY binary libraries
+      (espressif/esp32-wifi-lib, espressif/esp32-bt-lib and its per-chip
+      variants, espressif/esp-phy-lib) are separate git submodule repos,
+      each with its own LICENSE file verified directly — all Apache-2.0,
+      no additional binary-only restriction found. Several other bundled
+      third-party components carry different licenses (all permissive
+      except one host-only build tool); full breakdown in
+      decisions/esp-idf.md.
+  tier: allowed
+  status: approved
+  targets:
+    - collector
+  clean_room: not_required
+  watch: >-
+    New ESP-IDF major version; any license change to esp-mqtt,
+    app_update, espcoredump, nvs_flash, or esp_system; new third-party
+    components added to the tree; the mbedtls dual-license election
+    (decisions/esp-idf.md) if mbedtls is ever registered separately.
+  last_reviewed_version: v6.1
+  reviewed_at: "2026-10-19"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-19 as kind:
+    dependency, tier: allowed. See decisions/esp-idf.md for the full
+    component license table, the explicit choice of the Apache-2.0 side
+    of the dual-licensed mbedtls fork (never GPL-2.0-or-later), and the
+    open THIRD_PARTY_NOTICES obligation for collector's firmware
+    distribution.
+
+- name: Unity
+  url: https://github.com/ThrowTheSwitch/Unity
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-19"
+    notes: >-
+      Confirmed from LICENSE.txt at github.com/ThrowTheSwitch/Unity (MIT
+      License text). This is the same Unity pulled by ESP-IDF's own unit
+      test framework via its components/unity/unity git submodule, used
+      here as collector's unit test framework.
+  tier: allowed
+  status: approved
+  targets:
+    - collector
+  clean_room: not_required
+  watch: >-
+    New major Unity version affecting the test-runner API collector's
+    unit tests depend on.
+  last_reviewed_version: v2.7.0
+  reviewed_at: "2026-10-19"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-19 as kind:
+    dependency (unit test framework), tier: allowed.
