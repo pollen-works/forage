@@ -293,3 +293,63 @@
   notes: >-
     Approved by Gabriel Henrique da Silva on 2026-10-19 as kind:
     dependency (unit test framework), tier: allowed.
+
+- name: ESP Insights
+  url: https://github.com/espressif/esp-insights
+  kind: reference
+  license:
+    declared: Apache-2.0
+    verified: Apache-2.0
+    verified_at: "2026-10-19"
+    notes: >-
+      Confirmed from the LICENSE file at
+      github.com/espressif/esp-insights (Apache License 2.0 text). No
+      tagged release exists (living repo); reviewed against main.
+  tier: allowed
+  status: approved
+  targets:
+    - collector
+  clean_room: not_required
+  watch: >-
+    Changes to ESP Insights' diagnostics/telemetry data model (crash
+    reports, metrics, logs) that collector's own remote-diagnostics
+    design should track.
+  last_reviewed_version: main@e27601045e
+  reviewed_at: "2026-10-19"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-19 as kind:
+    reference, tier: allowed. Allowed to target collector under the
+    kind: reference exemption in LICENSE_POLICY.md §7 rule 5 (never
+    embeds upstream code regardless of target). What Pollen reuses: the
+    remote-diagnostics design — crash/core-dump reporting, metrics, and
+    log collection patterns for collector. No ESP Insights code is
+    copied, vendored, or used as a dependency.
+
+- name: Golioth Firmware SDK
+  url: https://github.com/golioth/golioth-firmware-sdk
+  kind: reference
+  license:
+    declared: Apache-2.0
+    verified: Apache-2.0
+    verified_at: "2026-10-19"
+    notes: >-
+      Confirmed from the LICENSE file at
+      github.com/golioth/golioth-firmware-sdk (Apache License 2.0 text).
+  tier: allowed
+  status: approved
+  targets:
+    - collector
+  clean_room: not_required
+  watch: >-
+    Changes to Golioth's remote logging, OTA, and remote-settings/config
+    design that collector's own design should track.
+  last_reviewed_version: v0.22.0
+  reviewed_at: "2026-10-19"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-19 as kind:
+    reference, tier: allowed. Allowed to target collector under the
+    kind: reference exemption in LICENSE_POLICY.md §7 rule 5 (never
+    embeds upstream code regardless of target). What Pollen reuses: the
+    remote-logging, OTA, and remote-configuration design patterns for
+    collector. No Golioth Firmware SDK code is copied, vendored, or used
+    as a dependency.
