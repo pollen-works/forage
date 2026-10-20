@@ -76,14 +76,16 @@ def test_rule_4_approved_requires_verified_license(schema):
     assert any("rule 4" in e for e in errors)
 
 
-def test_rule_5_collector_target_requires_dependency_or_allowed_code_source(schema):
+def test_rule_5_collector_target_allows_reference_regardless_of_tier(schema):
+    """kind: reference is exempt from rule 5 even at tier: allowed, since by
+    definition (LICENSE_POLICY.md §2) it never embeds upstream code."""
     entry = make_entry(
         kind="reference",
         tier="allowed",
         targets=["collector"],
     )
     errors = errors_for(entry, schema)
-    assert any("rule 5" in e for e in errors)
+    assert errors == []
 
 
 def test_rule_5_collector_target_allows_allowed_code_source(schema):
@@ -91,6 +93,52 @@ def test_rule_5_collector_target_allows_allowed_code_source(schema):
         kind="code-source",
         tier="allowed",
         targets=["collector"],
+    )
+    errors = errors_for(entry, schema)
+    assert errors == []
+
+
+def test_rule_5_collector_target_rejects_careful_code_source(schema):
+    """kind: code-source still requires tier: allowed for a collector
+    target; rule 5 continues to reject a non-allowed code-source tier."""
+    entry = make_entry(
+        kind="code-source",
+        tier="careful",
+        status="approved",
+        license={
+            "declared": "EPL-2.0",
+            "verified": "EPL-2.0",
+            "notes": "Vendored under careful tier.",
+        },
+        targets=["collector"],
+    )
+    errors = errors_for(entry, schema)
+    assert any("rule 5" in e for e in errors)
+
+
+def test_rule_5_banned_reference_collector_requires_clean_room(schema):
+    """A banned-tier reference may target collector (rule 5 exempts
+    kind: reference), but only through the clean-room process: rule 8
+    still rejects clean_room: not_required for tier: banned."""
+    entry = make_entry(
+        kind="reference",
+        tier="banned",
+        license={"declared": "GPL-3.0-or-later", "verified": "GPL-3.0-or-later"},
+        targets=["collector"],
+        clean_room="not_required",
+    )
+    errors = errors_for(entry, schema)
+    assert not any("rule 5" in e for e in errors)
+    assert any("rule 8" in e for e in errors)
+
+
+def test_rule_5_banned_reference_collector_passes_with_clean_room_required(schema):
+    entry = make_entry(
+        kind="reference",
+        tier="banned",
+        license={"declared": "GPL-3.0-or-later", "verified": "GPL-3.0-or-later"},
+        targets=["collector"],
+        clean_room="required",
     )
     errors = errors_for(entry, schema)
     assert errors == []

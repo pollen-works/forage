@@ -130,9 +130,14 @@ and the rule number.
 4. A project MUST NOT have `status: approved` while `license.verified` is
    `null`. Nothing may be approved on the strength of an unverified claim.
 5. A project whose `targets` includes `collector` (firmware
-   distributed together with the hardware) MUST be either `kind:
-   dependency` or `kind: code-source` with `tier: allowed`. Code that ships
-   on-device carries the least tolerance for license risk.
+   distributed together with the hardware) MUST be `kind: dependency`,
+   `kind: reference`, or `kind: code-source` with `tier: allowed`. Code
+   that ships on-device carries the least tolerance for license risk.
+   `kind: reference` is exempt from this restriction regardless of tier:
+   by definition (§2) it never copies, vendors, or depends on upstream
+   code, so it carries none of the on-device risk this rule exists to
+   prevent — a `banned`-tier reference targeting `collector` is still
+   only permitted through the clean-room process (§8, rule 8).
 6. Every value in `targets` MUST be one of the known Pollen repositories.
    This list is defined in exactly one place in the validator so it never
    drifts out of sync.
