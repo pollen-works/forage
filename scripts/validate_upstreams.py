@@ -29,7 +29,8 @@ KNOWN_POLLEN_REPOS = {
     "infra",
     "docs",
     "website",
-    "pruma",
+    "prumo",
+    "apis",
 }
 
 # LICENSE_POLICY.md §4.1 — software/code license tiers.
