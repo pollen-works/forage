@@ -27,6 +27,15 @@ Every upstream entry MUST declare a `kind`:
 - **`code-source`** — The upstream's code is intended to be copied, adapted,
   or maintained as a fork inside a Pollen repository.
 
+Each entry has exactly one `kind`. When the same upstream is genuinely
+used two different ways by two different Pollen repositories (e.g. it
+is a runtime `dependency` for one repository and only a design
+`reference` for another), register it as **two separate `upstreams.yaml`
+entries** — one per `kind`/`targets` pairing — rather than stretching one
+entry's `kind` to cover a use it doesn't accurately describe. Both
+entries may share the same license analysis and point to the same
+decision record (see `decisions/mosquitto.md` for an example).
+
 ## 3. License fields
 
 Each entry MUST record the license in two separate fields so that a claim
@@ -69,7 +78,7 @@ table governs them:
 
 | Tier | Licenses |
 |---|---|
-| `allowed` | CC-BY-4.0, CC0-1.0 |
+| `allowed` | CC-BY-4.0, CC0-1.0, `LicenseRef-OASIS-MQTT` (OASIS's own Notices section for the MQTT specification: a **perpetual** grant, which OASIS states **will not be revoked**, to copy, distribute, and prepare derivative works that comment on, explain, or assist in implementing the specification, provided the notice travels with every copy; the document itself may not be modified. `allowed` because, unlike MTConnect's grant below, it cannot be revoked — Pollen's `kind: reference` use does not depend on a grant that could be withdrawn. See `decisions/mqtt.md`.) |
 | `careful` | CC-BY-SA-4.0, `LicenseRef-AMT-MTConnect` (the Association For Manufacturing Technology's own license for the MTConnect specification: a non-exclusive, non-transferable, **revocable**, non-sublicensable grant to reproduce/redistribute the specification verbatim, without modification. `careful` because it is more restrictive than any cataloged permissive or CC license — reuse is reference-only, under the clean-room process, and does not rely on the grant for anything essential given it is revocable. See `decisions/mtconnect.md`.) |
 | `banned` (for copying or adapting text) | CC-BY-NC-* (any NonCommercial variant), CC-BY-ND-* (any NoDerivatives variant) |
 

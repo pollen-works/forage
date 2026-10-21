@@ -353,3 +353,110 @@
     remote-logging, OTA, and remote-configuration design patterns for
     collector. No Golioth Firmware SDK code is copied, vendored, or used
     as a dependency.
+
+- name: MQTT (OASIS Standard)
+  url: https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html
+  kind: reference
+  license:
+    declared: null
+    verified: "LicenseRef-OASIS-MQTT"
+    verified_at: "2026-10-21"
+    notes: >-
+      Notices section of both OASIS Standards (v3.1.1, 29 October 2014
+      and v5.0, 07 March 2019) read directly and compared word-for-word
+      (identical except copyright year): permission to copy, furnish,
+      and prepare derivative works that comment on, explain, or assist
+      in implementing the spec, without restriction of any kind,
+      provided the notice travels with every copy; the document itself
+      may not be modified; the grant is explicitly perpetual and will
+      not be revoked by OASIS. Not a cataloged SPDX license, so
+      identified with the LicenseRef- convention per
+      LICENSE_POLICY.md §4.2, where LicenseRef-OASIS-MQTT is now listed
+      as allowed. Full analysis in decisions/mqtt.md Facts §1.
+  tier: allowed
+  status: approved
+  targets:
+    - protocol
+  clean_room: not_required
+  watch: >-
+    New OASIS MQTT standard versions; changes to the MQTT TC's declared
+    IPR mode.
+  last_reviewed_version: "v3.1.1 (OASIS Standard) and v5.0 (OASIS Standard)"
+  reviewed_at: "2026-10-21"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-21 as kind:
+    reference, tier: allowed under LicenseRef-OASIS-MQTT
+    (LICENSE_POLICY.md §4.2). clean_room: not_required — no
+    specification text is copied; only the mechanisms (QoS, retained
+    messages, Last Will and Testament, sessions, session expiry) are
+    studied for protocol step 3, to be described in protocol's own
+    words. See decisions/mqtt.md.
+
+- name: Eclipse Mosquitto
+  url: https://github.com/eclipse-mosquitto/mosquitto
+  kind: dependency
+  license:
+    declared: "EPL-2.0 OR BSD-3-Clause"
+    verified: "BSD-3-Clause"
+    verified_at: "2026-10-21"
+    notes: >-
+      LICENSE.txt at the repository root, read directly: dual-licensed
+      under EPL-2.0 OR Eclipse Distribution License 1.0 (EDL-1.0); the
+      project's own SPDX-License-Identifier line states "EPL-2.0 OR
+      BSD-3-Clause" — declared above verbatim as the dual grant. The
+      edl-v10 file was read directly and confirmed to be the standard
+      3-clause BSD license text verbatim (Eclipse-branded), consistent
+      with that SPDX tag. `verified` records the elected branch
+      (BSD-3-Clause via EDL-1.0), never EPL-2.0 — same pattern as the
+      mbedtls election in decisions/esp-idf.md Facts §4 — for the
+      reasons in decisions/mosquitto.md Facts §1-2 and Justification.
+  tier: allowed
+  status: approved
+  targets:
+    - infra
+  clean_room: not_required
+  watch: >-
+    New major Mosquitto version; any license change.
+  last_reviewed_version: null
+  reviewed_at: "2026-10-21"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-21 as kind:
+    dependency, tier: allowed, electing EDL-1.0 (BSD-3-Clause), never
+    EPL-2.0. This entry covers Mosquitto as the running broker
+    dependency in infra, which Pollen runs unmodified — see
+    decisions/mosquitto.md for why a second, separate entry (below)
+    covers protocol's configuration-reference use instead of
+    stretching this entry's kind to cover both.
+
+- name: Eclipse Mosquitto (config reference)
+  url: https://github.com/eclipse-mosquitto/mosquitto
+  kind: reference
+  license:
+    declared: "EPL-2.0 OR BSD-3-Clause"
+    verified: "BSD-3-Clause"
+    verified_at: "2026-10-21"
+    notes: >-
+      Same license facts as the "Eclipse Mosquitto" dependency entry
+      above (one upstream, same LICENSE.txt, same elected
+      BSD-3-Clause/EDL-1.0 branch); duplicated here because this
+      entry's kind (reference, for protocol's ACL/TLS configuration
+      documentation) is different from that entry's kind (dependency,
+      for infra's running broker), and the schema's kind field cannot
+      hold two values on one entry. See decisions/mosquitto.md Facts §3
+      and LICENSE_POLICY.md §2 for the two-entries-per-upstream
+      convention this follows.
+  tier: allowed
+  status: approved
+  targets:
+    - protocol
+  clean_room: not_required
+  watch: >-
+    Changes to Mosquitto's ACL/TLS configuration model that protocol's
+    own documentation should track.
+  last_reviewed_version: null
+  reviewed_at: "2026-10-21"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-21 as kind:
+    reference, tier: allowed. Documents configuration patterns (ACL,
+    TLS) only — no Mosquitto code, config syntax, or text is copied
+    into protocol.

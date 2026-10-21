@@ -76,6 +76,16 @@ DOC_LICENSE_TIERS = {
     # revocable, non-sublicensable copying), not merely on having found
     # a license. See LICENSE_POLICY.md §4.2.
     "LicenseRef-AMT-MTConnect": "careful",
+    # Explicit, single entry for the OASIS MQTT specification's own
+    # Notices section only — NOT a general rule for LicenseRef-*
+    # identifiers, which still fall through to "unknown" below.
+    # Classification is based on the clean-room analysis in
+    # decisions/mqtt.md Facts §1 (perpetual, irrevocable permission to
+    # copy/distribute/explain/assist-in-implementing, no modification of
+    # the document itself) — materially less restrictive than
+    # LicenseRef-AMT-MTConnect's revocable grant above, hence "allowed"
+    # rather than "careful". See LICENSE_POLICY.md §4.2.
+    "LicenseRef-OASIS-MQTT": "allowed",
 }
 
 VALID_TIERS = {"allowed", "careful", "banned", "unknown"}
