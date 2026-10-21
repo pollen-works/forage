@@ -180,18 +180,23 @@ def check_rule_4(entry: dict[str, Any], name: str) -> list[str]:
 
 def check_rule_5(entry: dict[str, Any], name: str) -> list[str]:
     """Rule 5: targets including collector requires kind dependency,
-    or kind code-source with tier allowed."""
+    kind reference, or kind code-source with tier allowed. kind: reference
+    is exempt regardless of tier because, by definition (LICENSE_POLICY.md
+    §2), it never embeds, vendors, or depends on upstream code — so it
+    carries none of the on-device license risk this rule exists to
+    prevent. A banned-tier reference targeting collector is still only
+    permitted through the clean-room process (see rule 8)."""
     targets = entry.get("targets") or []
     if "collector" not in targets:
         return []
     kind = entry.get("kind")
     tier = entry.get("tier")
-    ok = kind == "dependency" or (kind == "code-source" and tier == "allowed")
+    ok = kind in ("dependency", "reference") or (kind == "code-source" and tier == "allowed")
     if not ok:
         return [
             f"{name}: rule 5 violated — targets include 'collector', so kind "
-            f"must be 'dependency' or 'code-source' with tier 'allowed' "
-            f"(got kind='{kind}', tier='{tier}')."
+            f"must be 'dependency', 'reference', or 'code-source' with tier "
+            f"'allowed' (got kind='{kind}', tier='{tier}')."
         ]
     return []
 
