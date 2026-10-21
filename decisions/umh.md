@@ -50,12 +50,18 @@ See `LICENSE_POLICY.md` §8.
 - **Date**: 2026-10-17
 - **Who studied**: Claude (AI assistant), on behalf of Gabriel Henrique da
   Silva
-- **Who implemented**: not applicable — no pollen-protocol code was
-  touched in this task
-- **Process followed**: not applicable — clean room is not required here.
-  `tier: allowed` (Apache-2.0) gives Pollen an actual license to copy or
-  adapt if it ever wanted to; this review only studies ideas for a
-  reference-only use, so no separation of study/implementation is needed.
+- **Who implemented**: a new session (Claude, AI assistant), on behalf
+  of Gabriel Henrique da Silva — see the 2026-10-19 addendum under Notes
+  for the release this produced.
+- **Process followed**: not applicable for UMH itself — `tier: allowed`
+  (Apache-2.0) gives Pollen an actual license to copy or adapt, so no
+  clean-room separation is required for this upstream on its own.
+  The implementation session was nonetheless a new session, separate
+  from the one that studied UMH together with the MTConnect
+  specification PDFs, because that combined research session had read
+  MTConnect's restricted (`careful`-tier) material and so could not
+  write the implementation per `LICENSE_POLICY.md` §8.4 — see
+  `decisions/mtconnect.md`.
 
 ## Facts documented (with sources)
 
@@ -178,3 +184,12 @@ touched in this task).
 
 No code, pseudocode, or verbatim text from UMH is included anywhere in
 this file; all of Facts §2–§5 are paraphrased summaries with source URLs.
+
+**2026-10-19**: the protocol step-2 event types (production count,
+machine state, collector status) designed above and in
+`decisions/mtconnect.md` were implemented, released as `protocol`
+`v0.2.0` (see the `pollen-works/protocol` PR #3 and the `v0.2.0`
+tag/release for the full normative text). Per `LICENSE_POLICY.md` §8.4,
+the implementation was done in a session that had not read the UMH
+documentation or the MTConnect specification PDFs — only this decision
+record and `decisions/mtconnect.md`.

@@ -85,15 +85,16 @@ See `LICENSE_POLICY.md` §8. Filled in per §8.7/§8.1 because `tier` is
 - **Date**: 2026-10-17
 - **Who studied**: Claude (AI assistant), this session, on behalf of
   Gabriel Henrique da Silva
-- **Who implemented**: not applicable — no pollen-protocol code was
-  touched or even opened in this task
-- **Process followed**: study phase only, documented here. Per
-  `LICENSE_POLICY.md` §8.4: **the session that implements
-  pollen-protocol's step-2 event types MUST be a new session that reads
-  only this decision record** (and `decisions/umh.md`), not the
-  MTConnect specification PDFs — this session has now seen that
-  restricted material and so must not be the one writing the
-  implementation.
+- **Who implemented**: a new session (Claude, AI assistant), on behalf
+  of Gabriel Henrique da Silva — see the 2026-10-19 addendum under Notes
+  for the release this produced.
+- **Process followed**: followed. This record's study phase (above) was
+  done by the session that read the MTConnect specification PDFs; per
+  `LICENSE_POLICY.md` §8.4, that session did not write the
+  implementation. Per the same requirement, the implementation was done
+  in **a new session that read only this decision record and
+  `decisions/umh.md`** — not the MTConnect specification PDFs or the UMH
+  documentation.
 
 ## Facts documented (with sources)
 
@@ -278,3 +279,12 @@ quoted license paragraph in Facts §1, which is quoted specifically
 because recording a license's own text verbatim is the normal, expected
 way to document a license (as already done for CloudEvents, Sparkplug,
 etc. in this registry) — it is not spec *content* being reused.
+
+**2026-10-19**: the protocol step-2 event types (production count,
+machine state, collector status) designed above and in
+`decisions/umh.md` were implemented, released as `protocol` `v0.2.0`
+(see the `pollen-works/protocol` PR #3 and the `v0.2.0` tag/release for
+the full normative text). Per `LICENSE_POLICY.md` §8.4, the
+implementation was done in a session that had not read the MTConnect
+specification PDFs or the UMH documentation — only this decision record
+and `decisions/umh.md`.

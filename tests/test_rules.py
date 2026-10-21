@@ -1,4 +1,4 @@
-from scripts.validate_upstreams import validate_registry
+from scripts.validate_upstreams import KNOWN_POLLEN_REPOS, validate_registry
 from tests.helpers import make_entry
 
 
@@ -148,6 +148,16 @@ def test_rule_6_unknown_target_repository(schema):
     entry = make_entry(targets=["nonexistent"])
     errors = errors_for(entry, schema)
     assert any("rule 6" in e for e in errors)
+
+
+def test_rule_6_every_known_repo_is_accepted(schema):
+    """Every repository in KNOWN_POLLEN_REPOS must be a valid target —
+    covers renames/additions (e.g. pruma -> prumo, apis) without
+    hardcoding the list twice."""
+    for repo in KNOWN_POLLEN_REPOS:
+        entry = make_entry(targets=[repo])
+        errors = errors_for(entry, schema)
+        assert not any("rule 6" in e for e in errors), f"{repo} was rejected by rule 6"
 
 
 def test_rule_7_tier_must_match_license(schema):
