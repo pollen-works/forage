@@ -63,7 +63,7 @@ into `verified` without that check.
 
 | Tier | Licenses |
 |---|---|
-| `allowed` | MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, Zlib |
+| `allowed` | MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, Zlib, `PostgreSQL` (the PostgreSQL License: OSI-approved — [opensource.org/license/postgresql](https://opensource.org/license/postgresql) — and a cataloged SPDX identifier — [spdx.org/licenses/PostgreSQL.html](https://spdx.org/licenses/PostgreSQL.html). Same permissive family as MIT/BSD: permission to use, copy, modify, and distribute for any purpose, without fee, conditioned only on keeping the copyright notice and disclaimer paragraphs; no copyleft, no attribution-in-advertising clause.) |
 | `careful` | MPL-2.0, LGPL-2.1, LGPL-3.0, EPL-2.0 |
 | `banned` | GPL (any version), AGPL (any version), SSPL, BUSL, Elastic License, Commons Clause, "fair-code" licenses (e.g. the Sustainable Use License used by n8n), and **no license at all** (absence of a license means all rights reserved) |
 
