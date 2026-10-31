@@ -24,6 +24,7 @@ KNOWN_POLLEN_REPOS = {
     "forage",
     "collector",
     "link",
+    "favo",
     "vision",
     "hive",
     "infra",

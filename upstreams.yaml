@@ -460,3 +460,151 @@
     reference, tier: allowed. Documents configuration patterns (ACL,
     TLS) only — no Mosquitto code, config syntax, or text is copied
     into protocol.
+
+- name: fastify
+  url: https://github.com/fastify/fastify
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v5.12.7 tag
+      (raw.githubusercontent.com/fastify/fastify/v5.12.7/LICENSE): MIT
+      License text, "Copyright (c) 2016-present The Fastify team
+      <https://github.com/fastify/fastify#team>".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major fastify version; changes to the bundled
+    @fastify/ajv-compiler dependency that favo's route-schema
+    validation relies on (kept separate from favo's own MQTT-envelope
+    Ajv instance, per favo/docs/plan-v0.1.md §16.0).
+  last_reviewed_version: v5.12.7
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). HTTP server for favo's F5 REST
+    API (favo/docs/plan-v0.1.md §16). Already present in favo's
+    package.json before this phase; registered here as a gate before
+    F5 implementation per CLAUDE.md, pendência 1.
+
+- name: "@fastify/cors"
+  url: https://github.com/fastify/fastify-cors
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v11.3.1 tag
+      (raw.githubusercontent.com/fastify/fastify-cors/v11.3.1/LICENSE):
+      MIT License text, "Copyright (c) 2018-present The Fastify team
+      <https://github.com/fastify/fastify#team>".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; changes to default CORS behavior that could
+    affect which origins (Hive) are allowed.
+  last_reviewed_version: v11.3.1
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). CORS support for favo's F5 REST
+    API, so Hive can call it from the browser (favo/docs/plan-v0.1.md
+    §16.0). Registered as a gate before F5 implementation per
+    CLAUDE.md, pendência 1.
+
+- name: "@fastify/rate-limit"
+  url: https://github.com/fastify/fastify-rate-limit
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v11.2.1 tag
+      (raw.githubusercontent.com/fastify/fastify-rate-limit/v11.2.1/LICENSE):
+      MIT License text, "Copyright (c) 2018-present The Fastify team
+      <https://github.com/fastify/fastify#team>".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; changes to the storage/key-generation API that
+    favo's per-API-key rate limiting (favo/docs/plan-v0.1.md §16.5)
+    depends on.
+  last_reviewed_version: v11.2.1
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). Per-API-key request rate limiting
+    for favo's F5 REST API (favo/docs/plan-v0.1.md §16.0, §16.5).
+    Registered as a gate before F5 implementation per CLAUDE.md,
+    pendência 1.
+
+- name: "@fastify/swagger"
+  url: https://github.com/fastify/fastify-swagger
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v9.9.2 tag
+      (raw.githubusercontent.com/fastify/fastify-swagger/v9.9.2/LICENSE):
+      MIT License text, "Copyright (c) 2017-present The Fastify team
+      <https://github.com/fastify/fastify#team>".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; changes to OpenAPI document generation from
+    route schemas.
+  last_reviewed_version: v9.9.2
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). Generates the OpenAPI 3 document
+    from favo's F5 route schemas (favo/docs/plan-v0.1.md §16.0).
+    Registered as a gate before F5 implementation per CLAUDE.md,
+    pendência 1.
+
+- name: "@fastify/swagger-ui"
+  url: https://github.com/fastify/fastify-swagger-ui
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v6.1.2 tag
+      (raw.githubusercontent.com/fastify/fastify-swagger-ui/v6.1.2/LICENSE):
+      MIT License text, "Copyright (c) 2022-present The Fastify team
+      <https://github.com/fastify/fastify#team>".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; changes to the bundled Swagger UI assets or to
+    how it consumes the @fastify/swagger document.
+  last_reviewed_version: v6.1.2
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). Serves a browsable UI over the
+    @fastify/swagger-generated document for favo's F5 REST API
+    (favo/docs/plan-v0.1.md §16.0). Registered as a gate before F5
+    implementation per CLAUDE.md, pendência 1.
