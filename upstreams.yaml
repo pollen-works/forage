@@ -460,3 +460,538 @@
     reference, tier: allowed. Documents configuration patterns (ACL,
     TLS) only — no Mosquitto code, config syntax, or text is copied
     into protocol.
+
+- name: fastify
+  url: https://github.com/fastify/fastify
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v5.12.7 tag
+      (raw.githubusercontent.com/fastify/fastify/v5.12.7/LICENSE): MIT
+      License text, "Copyright (c) 2016-present The Fastify team
+      <https://github.com/fastify/fastify#team>".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major fastify version; changes to the bundled
+    @fastify/ajv-compiler dependency that favo's route-schema
+    validation relies on (kept separate from favo's own MQTT-envelope
+    Ajv instance, per favo/docs/plan-v0.1.md §16.0).
+  last_reviewed_version: v5.12.7
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). HTTP server for favo's F5 REST
+    API (favo/docs/plan-v0.1.md §16). Already present in favo's
+    package.json before this phase; registered here as a gate before
+    F5 implementation per CLAUDE.md, pendência 1.
+
+- name: "@fastify/cors"
+  url: https://github.com/fastify/fastify-cors
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v11.3.1 tag
+      (raw.githubusercontent.com/fastify/fastify-cors/v11.3.1/LICENSE):
+      MIT License text, "Copyright (c) 2018-present The Fastify team
+      <https://github.com/fastify/fastify#team>".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; changes to default CORS behavior that could
+    affect which origins (Hive) are allowed.
+  last_reviewed_version: v11.3.1
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). CORS support for favo's F5 REST
+    API, so Hive can call it from the browser (favo/docs/plan-v0.1.md
+    §16.0). Registered as a gate before F5 implementation per
+    CLAUDE.md, pendência 1.
+
+- name: "@fastify/rate-limit"
+  url: https://github.com/fastify/fastify-rate-limit
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v11.2.1 tag
+      (raw.githubusercontent.com/fastify/fastify-rate-limit/v11.2.1/LICENSE):
+      MIT License text, "Copyright (c) 2018-present The Fastify team
+      <https://github.com/fastify/fastify#team>".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; changes to the storage/key-generation API that
+    favo's per-API-key rate limiting (favo/docs/plan-v0.1.md §16.5)
+    depends on.
+  last_reviewed_version: v11.2.1
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). Per-API-key request rate limiting
+    for favo's F5 REST API (favo/docs/plan-v0.1.md §16.0, §16.5).
+    Registered as a gate before F5 implementation per CLAUDE.md,
+    pendência 1.
+
+- name: "@fastify/swagger"
+  url: https://github.com/fastify/fastify-swagger
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v9.9.2 tag
+      (raw.githubusercontent.com/fastify/fastify-swagger/v9.9.2/LICENSE):
+      MIT License text, "Copyright (c) 2017-present The Fastify team
+      <https://github.com/fastify/fastify#team>".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; changes to OpenAPI document generation from
+    route schemas.
+  last_reviewed_version: v9.9.2
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). Generates the OpenAPI 3 document
+    from favo's F5 route schemas (favo/docs/plan-v0.1.md §16.0).
+    Registered as a gate before F5 implementation per CLAUDE.md,
+    pendência 1.
+
+- name: "@fastify/swagger-ui"
+  url: https://github.com/fastify/fastify-swagger-ui
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v6.1.2 tag
+      (raw.githubusercontent.com/fastify/fastify-swagger-ui/v6.1.2/LICENSE):
+      MIT License text, "Copyright (c) 2022-present The Fastify team
+      <https://github.com/fastify/fastify#team>".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; changes to the bundled Swagger UI assets or to
+    how it consumes the @fastify/swagger document.
+  last_reviewed_version: v6.1.2
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). Serves a browsable UI over the
+    @fastify/swagger-generated document for favo's F5 REST API
+    (favo/docs/plan-v0.1.md §16.0). Registered as a gate before F5
+    implementation per CLAUDE.md, pendência 1.
+
+- name: ajv
+  url: https://github.com/ajv-validator/ajv
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v8.20.0 tag
+      (raw.githubusercontent.com/ajv-validator/ajv/v8.20.0/LICENSE): MIT
+      License (MIT) text, "Copyright (c) 2015-2021 Evgeny Poberezkin".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; behavioral changes to schema compilation/caching
+    that favo's own Ajv instance (src/validation/ajv.ts, MQTT envelope
+    validation) relies on.
+  last_reviewed_version: v8.20.0
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). JSON Schema validator favo uses
+    for the MQTT envelope (per package-lock.json, read now). Version
+    pinned in package-lock.json is 8.20.0, confirmed via `npm ls ajv`
+    equivalent read of the lockfile; favo's own code never touches
+    @fastify/ajv-compiler's separate internal Ajv instance (see the
+    "fastify" entry above).
+
+- name: ajv-formats
+  url: https://github.com/ajv-validator/ajv-formats
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v3.0.1 tag
+      (raw.githubusercontent.com/ajv-validator/ajv-formats/v3.0.1/LICENSE):
+      MIT License text, "Copyright (c) 2020 Evgeny Poberezkin".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; changes to the `date-time` format validator favo
+    depends on (also planned for F5 route schemas per
+    favo/docs/plan-v0.1.md §16.0).
+  last_reviewed_version: v3.0.1
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). Format validators (date-time, etc.)
+    for favo's Ajv instance, per package-lock.json, read now.
+
+- name: mqtt
+  url: https://github.com/mqttjs/MQTT.js
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from LICENSE.md (not LICENSE -- this repo names the file
+      differently) at the v5.16.1 tag
+      (raw.githubusercontent.com/mqttjs/MQTT.js/v5.16.1/LICENSE.md): MIT
+      License text, "Copyright (c) 2015-2016 MQTT.js contributors" plus
+      an inherited "Copyright 2011-2014 by Adam Rudd" line from the
+      project's original author.
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; any change to `client.stream.destroy()` or other
+    internal (non-public) API favo's failure-path tests rely on --
+    CLAUDE.md already flags this as a cuidado for favo.
+  last_reviewed_version: v5.16.1
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). MQTT client library favo's F3
+    ingestion pipeline is built on, per package-lock.json, read now.
+
+- name: pg
+  url: https://github.com/brianc/node-postgres
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      This is a monorepo tagged per-package, not per-repo (e.g.
+      `pg@8.23.1`, not `v8.23.1`) -- confirmed via `git ls-remote --tags`
+      before fetching. Confirmed from the LICENSE file at that tag
+      (raw.githubusercontent.com/brianc/node-postgres/pg%408.23.1/LICENSE):
+      MIT License text, "Copyright (c) 2010 - 2021 Brian Carlson".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; changes to pool/client error classification that
+    favo's transient-vs-deterministic database error handling (F3) relies
+    on.
+  last_reviewed_version: "pg@8.23.1"
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). PostgreSQL client library favo uses
+    for all database access, per package-lock.json, read now. Not to be
+    confused with the "PostgreSQL" entry below, which covers the
+    database server itself, a separate upstream with its own license.
+
+- name: pino
+  url: https://github.com/pinojs/pino
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v10.4.0 tag
+      (raw.githubusercontent.com/pinojs/pino/v10.4.0/LICENSE): MIT
+      License (MIT) text, "Copyright (c) 2016-present Matteo Collina,
+      David Mark Clements and the Pino contributors listed at
+      https://github.com/pinojs/pino#the-team and in the README file."
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; changes to structured-logging output shape that
+    favo's own log-based tests (e.g. the retained-MQTT-message leak
+    guard) parse.
+  last_reviewed_version: v10.4.0
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). Structured logger favo uses
+    throughout, per package-lock.json, read now.
+
+- name: TypeScript
+  url: https://github.com/microsoft/TypeScript
+  kind: dependency
+  license:
+    declared: Apache-2.0
+    verified: Apache-2.0
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from LICENSE.txt (not LICENSE -- this repo names the
+      file differently) at the v6.0.3 tag
+      (raw.githubusercontent.com/microsoft/TypeScript/v6.0.3/LICENSE.txt):
+      standard Apache License 2.0 text (the canonical Apache-2.0
+      template, which does not itself carry a copyright line at the
+      top).
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; breaking compiler/type-checker changes affecting
+    `npm run typecheck`.
+  last_reviewed_version: v6.0.3
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (Apache-2.0). Compiler favo is written
+    against, per package-lock.json, read now.
+
+- name: vitest
+  url: https://github.com/vitest-dev/vitest
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v5.0.5 tag
+      (raw.githubusercontent.com/vitest-dev/vitest/v5.0.5/LICENSE): MIT
+      License text, "Copyright (c) 2021-Present VoidZero Inc. and
+      Vitest contributors".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; changes affecting favo's global teardown /
+    test-isolation guards (recent fixes in pollen-works/favo#8).
+  last_reviewed_version: v5.0.5
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). Test runner for favo's whole suite
+    (52/52 + RLS 10/10 and growing), per package-lock.json, read now.
+
+- name: tsx
+  url: https://github.com/privatenumber/tsx
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v4.23.15 tag
+      (raw.githubusercontent.com/privatenumber/tsx/v4.23.15/LICENSE):
+      MIT License text, "Copyright (c) Hiroki Osame
+      <hiroki.osame@gmail.com>".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version affecting how `npm run ingest`
+    (src/mqtt/ingest-main.ts) is executed.
+  last_reviewed_version: v4.23.15
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). TypeScript runner favo uses for its
+    `ingest` script, per package-lock.json, read now.
+
+- name: PostgreSQL
+  url: https://github.com/postgres/postgres
+  kind: dependency
+  license:
+    declared: "PostgreSQL"
+    verified: "PostgreSQL"
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the COPYRIGHT file (not LICENSE -- this project
+      names the file differently) at the REL_18_6 tag
+      (raw.githubusercontent.com/postgres/postgres/REL_18_6/COPYRIGHT):
+      "Portions Copyright (c) 1996-2026, PostgreSQL Global Development
+      Group" and "Portions Copyright (c) 1994, The Regents of the
+      University of California", under the permissive terms matching
+      the OSI-approved/SPDX "PostgreSQL" license template word-for-word
+      (spdx.org/licenses/PostgreSQL.html,
+      opensource.org/license/postgresql, both read now). Tier added to
+      LICENSE_POLICY.md §4.1 in the commit immediately before this one.
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; any change to the COPYRIGHT file's terms.
+  last_reviewed_version: REL_18_6
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (PostgreSQL License). Database server
+    favo runs via docker-compose.yml (`image: postgres:18.6`, pinned to
+    that patch), read now. Not to be confused with the "pg" entry
+    above, which covers the Node.js client library, a separate upstream
+    with its own (MIT) license.
+
+- name: actions/checkout
+  url: https://github.com/actions/checkout
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v7.0.1 tag
+      (raw.githubusercontent.com/actions/checkout/v7.0.1/LICENSE): MIT
+      License (MIT) text, "Copyright (c) 2018 GitHub, Inc. and
+      contributors".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; favo pins by commit SHA with a version comment
+    (.github/workflows/ci.yml), so an upstream tag move cannot silently
+    change what CI runs, but a deliberate bump should re-check the
+    LICENSE.
+  last_reviewed_version: v7.0.1
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). GitHub Action used by favo's CI
+    workflow (.github/workflows/ci.yml), pinned by SHA
+    3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, read now.
+
+- name: actions/setup-node
+  url: https://github.com/actions/setup-node
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v7.1.0 tag
+      (raw.githubusercontent.com/actions/setup-node/v7.1.0/LICENSE): MIT
+      License (MIT) text, "Copyright (c) 2018 GitHub, Inc. and
+      contributors".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; same SHA-pinning caveat as actions/checkout
+    above.
+  last_reviewed_version: v7.1.0
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). GitHub Action used by favo's CI
+    workflow (.github/workflows/ci.yml) to install Node per .nvmrc,
+    pinned by SHA 949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0,
+    read now.
+
+- name: actions/create-github-app-token
+  url: https://github.com/actions/create-github-app-token
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v3.3.0 tag
+      (raw.githubusercontent.com/actions/create-github-app-token/v3.3.0/LICENSE):
+      MIT License text, "Copyright (c) 2023 Gregor Martynus" and
+      "Copyright (c) 2023 Parker Brown".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; same SHA-pinning caveat as actions/checkout
+    above. Used indirectly by favo via the
+    pollen-works/.github#pr-review-cycle.yml reusable workflow, not
+    favo's own workflow files directly.
+  last_reviewed_version: v3.3.0
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). Mints the Pollen automation App's
+    installation token in pollen-works/.github's reusable
+    pr-review-cycle.yml workflow (favo's own
+    .github/workflows/pr-review-cycle.yml calls it via `uses:
+    pollen-works/.github/.github/workflows/pr-review-cycle.yml@<SHA>`),
+    pinned by SHA 64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0,
+    read now in pollen-works/.github.
+
+- name: actions/labeler
+  url: https://github.com/actions/labeler
+  kind: dependency
+  license:
+    declared: MIT
+    verified: MIT
+    verified_at: "2026-10-31"
+    notes: >-
+      Confirmed from the LICENSE file at the v7.0.0 tag
+      (raw.githubusercontent.com/actions/labeler/v7.0.0/LICENSE): MIT
+      License (MIT) text, "Copyright (c) 2018 GitHub, Inc. and
+      contributors".
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; same SHA-pinning caveat as actions/checkout
+    above.
+  last_reviewed_version: v7.0.0
+  reviewed_at: "2026-10-31"
+  notes: >-
+    Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
+    dependency, tier: allowed (MIT). GitHub Action used by favo's
+    area-labels.yml workflow (actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13
+    # v7.0.0, read now) to apply area:* labels per .github/labeler.yml.

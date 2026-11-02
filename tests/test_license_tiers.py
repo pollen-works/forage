@@ -13,6 +13,7 @@ from scripts.validate_upstreams import tier_for_license
         ("BSD-3-Clause", "allowed"),
         ("ISC", "allowed"),
         ("Zlib", "allowed"),
+        ("PostgreSQL", "allowed"),
         ("MPL-2.0", "careful"),
         ("LGPL-2.1", "careful"),
         ("LGPL-3.0", "careful"),
