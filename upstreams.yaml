@@ -604,10 +604,16 @@
   reviewed_at: "2026-10-31"
   notes: >-
     Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
-    dependency, tier: allowed (MIT). Serves a browsable UI over the
+    dependency, tier: allowed (MIT). Served a browsable UI over the
     @fastify/swagger-generated document for favo's F5 REST API
     (favo/docs/plan-v0.1.md §16.0). Registered as a gate before F5
-    implementation per CLAUDE.md, pendência 1.
+    implementation per CLAUDE.md, pendência 1. Removed from favo on
+    2026-11-03 by Gabriel Henrique da Silva: no longer used — favo's F5
+    dropped @fastify/swagger-ui because its @fastify/static dependency
+    pulls in glob/minimatch (and other BlueOak-1.0.0 transitive
+    packages) carrying npm audit warnings with no published fix. Entry
+    kept in the registry for history, not deleted; no longer an active
+    favo dependency.
 
 - name: ajv
   url: https://github.com/ajv-validator/ajv
