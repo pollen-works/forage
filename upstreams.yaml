@@ -1011,7 +1011,7 @@
       (license.spdx_id: "Apache-2.0", checked via `gh api
       repos/keycloak/keycloak`).
   tier: allowed
-  status: pending
+  status: approved
   targets:
     - favo
   clean_room: not_required
@@ -1023,9 +1023,9 @@
   last_reviewed_version: "26.8.2"
   reviewed_at: "2026-11-11"
   notes: >-
-    Registered pending Gabriel Henrique da Silva's review, per
-    LICENSE_POLICY.md §9 (AI proposes, human decides). Candidate OIDC
-    identity-server dependency for favo, evaluated as a service in
+    Approved by Gabriel da Silva on 2026-11-11 as kind: dependency,
+    tier: allowed (Apache-2.0), per LICENSE_POLICY.md §9. Candidate
+    OIDC identity-server dependency for favo, evaluated as a service in
     favo's docker-compose alongside Authentik below (CLAUDE.md:
     "Keycloak recomendado; Authentik como alternativa mais leve").
     Neither is adopted yet; this entry only registers Keycloak's
@@ -1056,7 +1056,7 @@
       declared` above is read directly from that file's own text for
       the core zone, not from the detector.
   tier: allowed
-  status: pending
+  status: approved
   targets:
     - favo
   clean_room: not_required
@@ -1068,14 +1068,18 @@
   last_reviewed_version: "version/2026.8.5"
   reviewed_at: "2026-11-11"
   notes: >-
-    Registered pending Gabriel Henrique da Silva's review, per
-    LICENSE_POLICY.md §9 (AI proposes, human decides). Candidate OIDC
+    Approved by Gabriel da Silva on 2026-11-11 as kind: dependency,
+    tier: allowed (MIT), per LICENSE_POLICY.md §9. Candidate OIDC
     identity-server dependency for favo (CLAUDE.md: "Authentik como
     alternativa mais leve" to Keycloak). This entry covers only the
     MIT-licensed core (everything outside website/ and
     authentik/enterprise/); using any authentik/enterprise/ feature
     would require the separate "Authentik Enterprise Edition" entry
-    below, which this entry does not cover and does not clear.
+    below, which this entry does not cover and does not clear. A
+    imagem oficial inclui authentik/enterprise/ (licença EE). Uso em
+    desenvolvimento e teste permitido pela EE license sem assinatura
+    (trecho citado, tag version/2026.8.5). Uso em produção exige nova
+    revisão antes.
 
 - name: Authentik Enterprise Edition
   url: https://github.com/goauthentik/authentik
