@@ -1014,6 +1014,7 @@
   status: approved
   targets:
     - favo
+    - hive
   clean_room: not_required
   watch: >-
     New major version; any license change; outcome of the OIDC identity
@@ -1030,6 +1031,16 @@
     "Keycloak recomendado; Authentik como alternativa mais leve").
     Neither is adopted yet; this entry only registers Keycloak's
     license as cleared for that evaluation.
+
+
+    Update 2026-11-11: decided as the tool chosen by the hive identity
+    spike (hive PR #2, docs/adr/0001-servidor-de-identidade.md). The
+    decision rule fixed before testing was "Keycloak wins unless it
+    exceeds 1.5 GB resting memory or Microsoft Entra ID login fails on
+    it"; measured result was 758.9 MiB resting memory (well under the
+    limit) and Microsoft login working end-to-end, so neither
+    disqualifying condition occurred and Authentik was never run.
+    `targets` now includes hive alongside favo.
 
 - name: Authentik
   url: https://github.com/goauthentik/authentik
@@ -1080,6 +1091,15 @@
     desenvolvimento e teste permitido pela EE license sem assinatura
     (trecho citado, tag version/2026.8.5). Uso em produção exige nova
     revisão antes.
+
+
+    Update 2026-11-11: evaluated in the identity spike, not adopted —
+    Keycloak won by the decision rule fixed before testing (hive PR #2,
+    docs/adr/0001-servidor-de-identidade.md); Authentik was never run.
+    LICENSE_POLICY.md §5 defines only approved/pending/blocked, with no
+    status for "approved but not adopted", so `status` stays `approved`
+    per that license clearance; this note is the only record of the
+    spike outcome.
 
 - name: Authentik Enterprise Edition
   url: https://github.com/goauthentik/authentik
