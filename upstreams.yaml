@@ -995,3 +995,139 @@
     dependency, tier: allowed (MIT). GitHub Action used by favo's
     area-labels.yml workflow (actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13
     # v7.0.0, read now) to apply area:* labels per .github/labeler.yml.
+
+- name: Keycloak
+  url: https://github.com/keycloak/keycloak
+  kind: dependency
+  license:
+    declared: "Apache-2.0"
+    verified: "Apache-2.0"
+    verified_at: "2026-11-11"
+    notes: >-
+      Confirmed from LICENSE.txt at the 26.8.2 tag
+      (raw.githubusercontent.com/keycloak/keycloak/26.8.2/LICENSE.txt),
+      read now: Apache License, Version 2.0, verbatim text. Matches
+      GitHub's own license detector for the repository
+      (license.spdx_id: "Apache-2.0", checked via `gh api
+      repos/keycloak/keycloak`).
+  tier: allowed
+  status: pending
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; any license change; outcome of the OIDC identity
+    server bake-off against Authentik (favo's docs/plan-v0.1.md "Login
+    de usuários" phase) before this becomes an actual running
+    dependency.
+  last_reviewed_version: "26.8.2"
+  reviewed_at: "2026-11-11"
+  notes: >-
+    Registered pending Gabriel Henrique da Silva's review, per
+    LICENSE_POLICY.md §9 (AI proposes, human decides). Candidate OIDC
+    identity-server dependency for favo, evaluated as a service in
+    favo's docker-compose alongside Authentik below (CLAUDE.md:
+    "Keycloak recomendado; Authentik como alternativa mais leve").
+    Neither is adopted yet; this entry only registers Keycloak's
+    license as cleared for that evaluation.
+
+- name: Authentik
+  url: https://github.com/goauthentik/authentik
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-11"
+    notes: >-
+      Confirmed from the LICENSE file at the version/2026.8.5 tag
+      (raw.githubusercontent.com/goauthentik/authentik/version/2026.8.5/LICENSE),
+      read now. That one file carves the repository into four license
+      zones: (1) "website/" under CC-BY-SA-4.0; (2)
+      "authentik/enterprise/" under the license defined in
+      "authentik/enterprise/LICENSE" (a separate, non-MIT, non-OSS
+      license -- see the "Authentik Enterprise Edition" entry below,
+      registered separately per LICENSE_POLICY.md §2 since it needs its
+      own kind/tier); (3) client-side JavaScript under "MIT Expat"; (4)
+      everything else -- i.e. authentik core, which is what this entry
+      covers -- under the plain MIT License reproduced in full in that
+      same file. GitHub's own license detector returns NOASSERTION for
+      this repository (checked via `gh api repos/goauthentik/authentik`)
+      because the LICENSE file isn't a single standard template; `
+      declared` above is read directly from that file's own text for
+      the core zone, not from the detector.
+  tier: allowed
+  status: pending
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; any change to the LICENSE file's zone carve-out
+    (e.g. enterprise-only features migrating into the MIT-licensed
+    core, or vice versa); outcome of the OIDC identity server bake-off
+    against Keycloak above.
+  last_reviewed_version: "version/2026.8.5"
+  reviewed_at: "2026-11-11"
+  notes: >-
+    Registered pending Gabriel Henrique da Silva's review, per
+    LICENSE_POLICY.md §9 (AI proposes, human decides). Candidate OIDC
+    identity-server dependency for favo (CLAUDE.md: "Authentik como
+    alternativa mais leve" to Keycloak). This entry covers only the
+    MIT-licensed core (everything outside website/ and
+    authentik/enterprise/); using any authentik/enterprise/ feature
+    would require the separate "Authentik Enterprise Edition" entry
+    below, which this entry does not cover and does not clear.
+
+- name: Authentik Enterprise Edition
+  url: https://github.com/goauthentik/authentik
+  kind: reference
+  license:
+    declared: "LicenseRef-Authentik-EE"
+    verified: "LicenseRef-Authentik-EE"
+    verified_at: "2026-11-11"
+    notes: >-
+      Confirmed from authentik/enterprise/LICENSE at the
+      version/2026.8.5 tag
+      (raw.githubusercontent.com/goauthentik/authentik/version/2026.8.5/authentik/enterprise/LICENSE),
+      read now in full. It is a bespoke proprietary grant from
+      Authentik Security Inc. ("the EE License"), not a cataloged SPDX
+      license, so it is tagged with the LicenseRef- convention (same
+      pattern as LicenseRef-OASIS-MQTT / LicenseRef-AMT-MTConnect
+      elsewhere in this registry) rather than guessed into an adjacent
+      tier (LICENSE_POLICY.md §7 rule 7). Its terms: production use
+      requires agreeing to Authentik's Subscription Terms of Service
+      and holding a paid EE subscription for the correct seat count;
+      copying, merging, publishing, distributing, sublicensing, or
+      selling the software is forbidden outright; modification is
+      permitted only for development/testing without a subscription,
+      and any such modifications/patches remain owned by Authentik
+      Security Inc. and still require a paid subscription to use,
+      copy, or distribute. This is materially the same shape as the
+      BUSL / Elastic License / Commons Clause examples named in
+      LICENSE_POLICY.md §4.1's `banned` row (free-to-view, paid/
+      restricted production use, no redistribution) -- but it is not
+      literally one of those cataloged licenses, so per §4.3/§7 rule 7
+      it MUST be `unknown`, not guessed into `banned`.
+  tier: unknown
+  status: blocked
+  targets:
+    - favo
+  clean_room: required
+  watch: >-
+    Whether this license is ever replaced with an OSI-approved one;
+    any feature Pollen might want that currently lives only under
+    authentik/enterprise/.
+  last_reviewed_version: "version/2026.8.5"
+  reviewed_at: "2026-11-11"
+  notes: >-
+    Registered as "do not use" per explicit instruction from Gabriel
+    Henrique da Silva on 2026-11-11: authentik/enterprise/ is not
+    permitted for Pollen's use (production use is gated behind a paid
+    Authentik subscription, and copying/distributing it is forbidden
+    outright regardless of subscription), so `status: blocked` and
+    `kind: reference` -- nothing from authentik/enterprise/ is to be
+    installed, run, copied, or adapted. `clean_room: required` rather
+    than `not_required` because `tier: unknown` forbids
+    `not_required` (LICENSE_POLICY.md §7 rule 9, §8.1); no clean-room
+    work is actually planned since this upstream is simply not being
+    used. See the "Authentik" entry above for the separate MIT-licensed
+    core, which this entry does not affect.
