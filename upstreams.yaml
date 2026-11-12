@@ -939,6 +939,7 @@
   status: approved
   targets:
     - favo
+    - hive
   clean_room: not_required
   watch: >-
     New major version; favo pins by commit SHA with a version comment
@@ -952,6 +953,14 @@
     dependency, tier: allowed (MIT). GitHub Action used by favo's CI
     workflow (.github/workflows/ci.yml), pinned by SHA
     3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, read now.
+
+
+    Update 2026-11-12: hive's CI workflow
+    (.github/workflows/ci.yml on ../hive's branch
+    feat/fatia-1-estrutura) pins the exact same SHA
+    (3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1), read now.
+    Approved by Gabriel da Silva. `targets` now includes hive alongside
+    favo.
 
 - name: actions/setup-node
   url: https://github.com/actions/setup-node
@@ -969,6 +978,7 @@
   status: approved
   targets:
     - favo
+    - hive
   clean_room: not_required
   watch: >-
     New major version; same SHA-pinning caveat as actions/checkout
@@ -981,6 +991,14 @@
     workflow (.github/workflows/ci.yml) to install Node per .nvmrc,
     pinned by SHA 949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0,
     read now.
+
+
+    Update 2026-11-12: hive's CI workflow
+    (.github/workflows/ci.yml on ../hive's branch
+    feat/fatia-1-estrutura) pins the exact same SHA
+    (949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0), also to
+    install Node per .nvmrc, read now. Approved by Gabriel da Silva.
+    `targets` now includes hive alongside favo.
 
 - name: actions/create-github-app-token
   url: https://github.com/actions/create-github-app-token
