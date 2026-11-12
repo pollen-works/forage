@@ -1237,3 +1237,185 @@
     registry (registry.npmjs.org/jose): dist-tags.latest is 6.2.17,
     published 2026-11-09, license MIT -- matches the v6.2.17 tag read
     above.
+
+- name: react
+  url: https://github.com/facebook/react
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from the LICENSE file at the v19.3.1 tag
+      (raw.githubusercontent.com/facebook/react/v19.3.1/LICENSE), read
+      now: MIT License text, "Copyright (c) Meta Platforms, Inc. and
+      affiliates.". Matches registry.npmjs.org/react dist-tags.latest
+      (19.3.1) and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; breaking changes to hooks or the rendering model
+    that hive/web's component code depends on.
+  last_reviewed_version: v19.3.1
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). UI runtime library for hive/web, per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now.
+
+- name: react-dom
+  url: https://github.com/facebook/react
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Same repository, tag, and LICENSE text as the "react" entry above
+      (react-dom is published from packages/react-dom in the same
+      facebook/react monorepo, same v19.3.1 tag). Matches
+      registry.npmjs.org/react-dom dist-tags.latest (19.3.1) and its
+      license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version, in lockstep with the "react" entry above (same
+    monorepo, same release cadence).
+  last_reviewed_version: v19.3.1
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). DOM renderer for hive/web, per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now. Registered as a separate entry
+    from "react" per LICENSE_POLICY.md §2 (same upstream, but a
+    distinct npm package actually depended on).
+
+- name: vite
+  url: https://github.com/vitejs/vite
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from the LICENSE file at the v8.3.8 tag
+      (raw.githubusercontent.com/vitejs/vite/v8.3.8/LICENSE), read now:
+      MIT License text, "Copyright (c) 2019-present, VoidZero Inc. and
+      Vite contributors". Matches registry.npmjs.org/vite
+      dist-tags.latest (8.3.8) and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; changes to the plugin API that
+    @vitejs/plugin-react and @tailwindcss/vite depend on.
+  last_reviewed_version: v8.3.8
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). Dev server and build tool for hive/web, per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now.
+
+- name: "@vitejs/plugin-react"
+  url: https://github.com/vitejs/vite-plugin-react
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      This is a monorepo tagged per-package, not per-repo (e.g.
+      `plugin-react@6.3.0`, not `v6.3.0`) -- confirmed via
+      `git ls-remote --tags` before fetching. Confirmed from the
+      LICENSE file at that tag
+      (raw.githubusercontent.com/vitejs/vite-plugin-react/plugin-react@6.3.0/LICENSE),
+      read now: MIT License text, "Copyright (c) 2019-present, Yuxi
+      (Evan) You and Vite contributors". Matches
+      registry.npmjs.org/@vitejs/plugin-react dist-tags.latest (6.3.0)
+      and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; changes to Fast Refresh behavior that hive/web's
+    dev workflow relies on.
+  last_reviewed_version: "plugin-react@6.3.0"
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). Official Vite plugin for React (Fast Refresh)
+    used by hive/web, per docs/dependencias-fatia-1.md on ../hive's
+    branch feat/fatia-1-estrutura, read now.
+
+- name: tailwindcss
+  url: https://github.com/tailwindlabs/tailwindcss
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from the LICENSE file at the v4.3.5 tag
+      (raw.githubusercontent.com/tailwindlabs/tailwindcss/v4.3.5/LICENSE),
+      read now: MIT License text, "Copyright (c) Tailwind Labs, Inc.".
+      Matches registry.npmjs.org/tailwindcss dist-tags.latest (4.3.5)
+      and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; required by shadcn/ui's current Vite
+    installation guide (see the shadcn/ui entry below).
+  last_reviewed_version: v4.3.5
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). CSS framework for hive/web, per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now.
+
+- name: "@tailwindcss/vite"
+  url: https://github.com/tailwindlabs/tailwindcss
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Same monorepo and tag as the "tailwindcss" entry above
+      (packages/@tailwindcss-vite directory, same v4.3.5 tag, same root
+      LICENSE text). Matches registry.npmjs.org/@tailwindcss/vite
+      dist-tags.latest (4.3.5) and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version, in lockstep with the "tailwindcss" entry above
+    (same monorepo, same release cadence).
+  last_reviewed_version: v4.3.5
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). Official Tailwind v4 plugin for Vite, used by
+    hive/web alongside @vitejs/plugin-react in vite.config.ts, per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now. Registered as a separate entry
+    from "tailwindcss" per LICENSE_POLICY.md §2 (same upstream, but a
+    distinct npm package actually depended on).
