@@ -1155,3 +1155,37 @@
     work is actually planned since this upstream is simply not being
     used. See the "Authentik" entry above for the separate MIT-licensed
     core, which this entry does not affect.
+
+- name: jose
+  url: https://github.com/panva/jose
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-11"
+    notes: >-
+      Confirmed from LICENSE.md at the v6.2.17 tag
+      (raw.githubusercontent.com/panva/jose/v6.2.17/LICENSE.md), read
+      now: MIT License text, "Copyright (c) 2018 Filip Skokan",
+      verbatim, no additional restriction. Tag existence confirmed via
+      `git ls-remote --tags`.
+  tier: allowed
+  status: approved
+  targets:
+    - favo
+  clean_room: not_required
+  watch: >-
+    New major version; any change to algorithm-allowlist or JWKS-cache
+    behavior in `jwtVerify`/`createRemoteJWKSet` that favo's F7 person-
+    token verification (hive/docs/adr/0002-contrato-do-token.md) relies
+    on.
+  last_reviewed_version: "v6.2.17"
+  reviewed_at: "2026-11-11"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-11 as kind: dependency,
+    tier: allowed (MIT). JWT verification + remote JWKS (with caching)
+    library for favo's F7 person tokens, per favo/docs/plan-v0.1.md
+    §19.0. Version reconfirmed at registration time via the npm
+    registry (registry.npmjs.org/jose): dist-tags.latest is 6.2.17,
+    published 2026-11-09, license MIT -- matches the v6.2.17 tag read
+    above.
