@@ -1719,3 +1719,49 @@
     tier: allowed (MIT). DOM environment for hive/web's vitest
     component tests, per docs/dependencias-fatia-1.md on ../hive's
     branch feat/fatia-1-estrutura, read now.
+
+- name: shadcn/ui
+  url: https://github.com/shadcn-ui/ui
+  kind: code-source
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from LICENSE.md at the main branch
+      (raw.githubusercontent.com/shadcn-ui/ui/main/LICENSE.md), read
+      now: MIT License text, "Copyright (c) 2023 shadcn". No tagged
+      release matching the CLI version was checked against -- the CLI
+      itself (npm package "shadcn", dist-tags.latest 4.23.0, license
+      field MIT, confirmed via registry.npmjs.org/shadcn) is not what
+      is distributed; it only copies component source files out of
+      this repository at install time, which is why `kind:
+      code-source` applies (LICENSE_POLICY.md §2) rather than
+      `dependency`.
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New component versions copied into hive/web/src/components/ui/;
+    any change to the registry's licensing terms.
+  last_reviewed_version: "main (CLI shadcn@4.23.0)"
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: code-source,
+    tier: allowed (MIT), per LICENSE_POLICY.md §7 rule 2
+    (code-source MUST have tier: allowed -- satisfied). The CLI (`npx
+    shadcn@4.23.0 add <component>`) copies component source (e.g.
+    ui/button.tsx) into hive/web/src/components/ui/, which becomes
+    hive's own repository code -- not a runtime dependency. `clean_room:
+    not_required` because tier: allowed code-source does not require it
+    (LICENSE_POLICY.md §8.1). MIT requires preserving the copyright
+    notice and permission text when copying; the copied component files
+    themselves do not carry that header, so a central
+    THIRD_PARTY_NOTICES.md at hive's repository root (not per-file, not
+    inside web/) will carry the verbatim MIT text plus a note of what
+    was copied from where -- creating that file is hive implementation
+    work (Etapa 3), not a forage concern. Proposed in
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura.
