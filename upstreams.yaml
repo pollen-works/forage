@@ -1630,3 +1630,92 @@
     configured linter -- registered as a deliberate divergence, with
     adopting the same linter in favo left as a pendência there, per the
     same doc.
+
+- name: "@testing-library/react"
+  url: https://github.com/testing-library/react-testing-library
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from the LICENSE file at the v16.3.3 tag
+      (raw.githubusercontent.com/testing-library/react-testing-library/v16.3.3/LICENSE),
+      read now: "The MIT License (MIT)" text, "Copyright (c)
+      2017-Present Kent C. Dodds". Matches
+      registry.npmjs.org/@testing-library/react dist-tags.latest
+      (16.3.3) and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; breaking changes to the render/query API that
+    hive/web's component tests (e.g. the Button render test) depend on.
+  last_reviewed_version: v16.3.3
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). React component test-rendering library for
+    hive/web, per docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now.
+
+- name: "@testing-library/jest-dom"
+  url: https://github.com/testing-library/jest-dom
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from the LICENSE file at the v7.0.1 tag
+      (raw.githubusercontent.com/testing-library/jest-dom/v7.0.1/LICENSE),
+      read now: "The MIT License (MIT)" text, "Copyright (c) 2017 Kent
+      C. Dodds". Matches registry.npmjs.org/@testing-library/jest-dom
+      dist-tags.latest (7.0.1) and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; changes to matcher behavior that hive/web's
+    component test assertions depend on.
+  last_reviewed_version: v7.0.1
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). DOM assertion matchers for hive/web's
+    component tests, per docs/dependencias-fatia-1.md on ../hive's
+    branch feat/fatia-1-estrutura, read now.
+
+- name: jsdom
+  url: https://github.com/jsdom/jsdom
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from LICENSE.txt (not LICENSE -- this project names the
+      file differently) at the v31.0.0 tag
+      (raw.githubusercontent.com/jsdom/jsdom/v31.0.0/LICENSE.txt), read
+      now: MIT License text, "jsdom: Copyright (c) 2010 Elijah Insua".
+      Matches registry.npmjs.org/jsdom dist-tags.latest (31.0.0) and
+      its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; changes to DOM API coverage that hive/web's
+    vitest component tests depend on running outside a real browser.
+  last_reviewed_version: v31.0.0
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). DOM environment for hive/web's vitest
+    component tests, per docs/dependencias-fatia-1.md on ../hive's
+    branch feat/fatia-1-estrutura, read now.
