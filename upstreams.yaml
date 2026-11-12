@@ -1419,3 +1419,214 @@
     feat/fatia-1-estrutura, read now. Registered as a separate entry
     from "tailwindcss" per LICENSE_POLICY.md §2 (same upstream, but a
     distinct npm package actually depended on).
+
+- name: "@radix-ui/react-slot"
+  url: https://github.com/radix-ui/primitives
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      No tag in this monorepo matches this package's own version
+      (1.5.0) -- confirmed via `git ls-remote --tags`: the repository's
+      only tag is "1.6.7", an unrelated overall-repo tag, and
+      @radix-ui/react-slot is versioned independently of it. Reviewed
+      instead against the main branch HEAD commit
+      eb3a2b7091293e27df8f9ba906632d8daa3d81a3 (confirmed via
+      `git ls-remote HEAD`, read 2026-11-12). LICENSE file at that
+      commit
+      (raw.githubusercontent.com/radix-ui/primitives/main/LICENSE): MIT
+      License text, "Copyright (c) 2022 WorkOS" (single license file
+      for the whole monorepo). Matches
+      registry.npmjs.org/@radix-ui/react-slot dist-tags.latest (1.5.0)
+      and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; used inside the `button.tsx` component shadcn/ui
+    copies into hive/web (the `asChild` prop) -- see the shadcn/ui
+    entry below.
+  last_reviewed_version: "main@eb3a2b7 (2026-11-12)"
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). Runtime dependency pulled in by the
+    shadcn/ui-copied `button.tsx` component in hive/web, per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now. No tagged release exists for this
+    package's own version in the monorepo (living repo for this
+    package), same situation as the "ESP Insights" and "Golioth
+    Firmware SDK" entries above.
+
+- name: class-variance-authority
+  url: https://github.com/joe-bell/cva
+  kind: dependency
+  license:
+    declared: "Apache-2.0"
+    verified: "Apache-2.0"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from the LICENSE file at the v0.7.1 tag
+      (raw.githubusercontent.com/joe-bell/cva/v0.7.1/LICENSE), read now:
+      Apache License 2.0 text, with "Copyright 2022 Joe Bell" at the
+      end. Matches registry.npmjs.org/class-variance-authority
+      dist-tags.latest (0.7.1) and its license field (Apache-2.0) --
+      note this is Apache-2.0, not MIT, unlike the other packages the
+      shadcn/ui-copied `button.tsx` pulls in.
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; used inside the `button.tsx` component shadcn/ui
+    copies into hive/web -- see the shadcn/ui entry below.
+  last_reviewed_version: v0.7.1
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (Apache-2.0). Runtime dependency pulled in by the
+    shadcn/ui-copied `button.tsx` component in hive/web, per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now.
+
+- name: clsx
+  url: https://github.com/lukeed/clsx
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from the license file (named "license", lowercase, no
+      extension) at the v2.1.1 tag
+      (raw.githubusercontent.com/lukeed/clsx/v2.1.1/license), read now:
+      MIT License text, "Copyright (c) Luke Edwards
+      <luke.edwards05@gmail.com> (lukeed.com)". Matches
+      registry.npmjs.org/clsx dist-tags.latest (2.1.1) and its license
+      field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; used inside `lib/utils.ts` (`cn()`) copied by
+    shadcn/ui -- see the shadcn/ui entry below.
+  last_reviewed_version: v2.1.1
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). Runtime dependency pulled in by the
+    shadcn/ui-copied `lib/utils.ts` helper in hive/web, per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now.
+
+- name: tailwind-merge
+  url: https://github.com/dcastil/tailwind-merge
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      This is a monorepo tagged per-package, not per-repo (e.g.
+      `tailwind-merge@3.7.0`, not `v3.7.0`) -- confirmed via
+      `git ls-remote --tags` before fetching. Confirmed from LICENSE.md
+      (not LICENSE -- this package names the file differently) at that
+      tag
+      (raw.githubusercontent.com/dcastil/tailwind-merge/tailwind-merge@3.7.0/LICENSE.md),
+      read now: MIT License text, "Copyright (c) 2021 Dany Castillo".
+      Matches registry.npmjs.org/tailwind-merge dist-tags.latest
+      (3.7.0) and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; used inside `lib/utils.ts` (`cn()`) copied by
+    shadcn/ui -- see the shadcn/ui entry below.
+  last_reviewed_version: "tailwind-merge@3.7.0"
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). Runtime dependency pulled in by the
+    shadcn/ui-copied `lib/utils.ts` helper in hive/web, per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now.
+
+- name: tw-animate-css
+  url: https://github.com/Wombosvideo/tw-animate-css
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from the LICENSE file at the v1.4.0 tag
+      (raw.githubusercontent.com/Wombosvideo/tw-animate-css/v1.4.0/LICENSE),
+      read now: MIT License text, "Copyright (c) 2025 Wombosvideo".
+      Matches registry.npmjs.org/tw-animate-css dist-tags.latest
+      (1.4.0) and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; successor compatibility if `shadcn init` ever
+    switches its default again (this package itself replaced the
+    deprecated `tailwindcss-animate` as the Tailwind v4 default).
+  last_reviewed_version: v1.4.0
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). Installed by default by `shadcn init` with
+    Tailwind v4 in hive/web, per docs/dependencias-fatia-1.md on
+    ../hive's branch feat/fatia-1-estrutura, read now.
+
+- name: oxlint
+  url: https://github.com/oxc-project/oxc
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      This is a monorepo tagged per-package, not per-repo (e.g.
+      `oxlint_v1.93.0`, not `v1.93.0`) -- confirmed via
+      `git ls-remote --tags` before fetching. Confirmed from the
+      LICENSE file at that tag
+      (raw.githubusercontent.com/oxc-project/oxc/oxlint_v1.93.0/LICENSE),
+      read now: MIT License text, "Copyright (c) 2024-present VoidZero
+      Inc. & Contributors" and "Copyright (c) 2023 Boshen". Matches
+      registry.npmjs.org/oxlint dist-tags.latest (1.93.0) and its
+      license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; whether the `react` plugin's
+    `rules-of-hooks`/`exhaustive-deps` default-enabled status changes
+    (verified empirically as off-by-default at this version -- see
+    ../hive's docs/dependencias-fatia-1.md), which would affect
+    hive/web's .oxlintrc.json design.
+  last_reviewed_version: "oxlint_v1.93.0"
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). Linter for hive/web (with the `react` plugin
+    enabled, for `rules-of-hooks`/`exhaustive-deps`) and hive/bff
+    (without it, no JSX/hooks there), per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now. Chosen over favo's lack of any
+    configured linter -- registered as a deliberate divergence, with
+    adopting the same linter in favo left as a pendência there, per the
+    same doc.
