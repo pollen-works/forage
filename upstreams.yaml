@@ -477,6 +477,7 @@
   status: approved
   targets:
     - favo
+    - hive
   clean_room: not_required
   watch: >-
     New major fastify version; changes to the bundled
@@ -491,6 +492,13 @@
     API (favo/docs/plan-v0.1.md §16). Already present in favo's
     package.json before this phase; registered here as a gate before
     F5 implementation per CLAUDE.md, pendência 1.
+
+
+    Update 2026-11-12: hive's bff/ uses the same version (5.12.7) as
+    its HTTP server (Etapa 2, `GET /healthz` only so far), read now
+    from ../hive's branch feat/fatia-1-estrutura
+    (docs/dependencias-fatia-1.md). Approved by Gabriel da Silva.
+    `targets` now includes hive alongside favo.
 
 - name: "@fastify/cors"
   url: https://github.com/fastify/fastify-cors
@@ -624,6 +632,7 @@
   status: approved
   targets:
     - favo
+    - hive
   clean_room: not_required
   watch: >-
     New major version; behavioral changes to schema compilation/caching
@@ -639,6 +648,14 @@
     equivalent read of the lockfile; favo's own code never touches
     @fastify/ajv-compiler's separate internal Ajv instance (see the
     "fastify" entry above).
+
+
+    Update 2026-11-12: hive's bff/ uses the same version (8.20.0), for
+    JSON Schema validation of environment config and routes, same
+    pattern as favo's own Ajv instance (never the compiler's internal
+    one), read now from ../hive's branch feat/fatia-1-estrutura
+    (docs/dependencias-fatia-1.md). Approved by Gabriel da Silva.
+    `targets` now includes hive alongside favo.
 
 - name: ajv-formats
   url: https://github.com/ajv-validator/ajv-formats
@@ -745,6 +762,7 @@
   status: approved
   targets:
     - favo
+    - hive
   clean_room: not_required
   watch: >-
     New major version; changes to structured-logging output shape that
@@ -756,6 +774,14 @@
     Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
     dependency, tier: allowed (MIT). Structured logger favo uses
     throughout, per package-lock.json, read now.
+
+
+    Update 2026-11-12: hive's bff/ uses the same version (10.4.0), as a
+    structured logger that never logs Cookie/Authorization and returns
+    generic errors, same pattern as favo, read now from ../hive's
+    branch feat/fatia-1-estrutura (docs/dependencias-fatia-1.md).
+    Approved by Gabriel da Silva. `targets` now includes hive alongside
+    favo.
 
 - name: TypeScript
   url: https://github.com/microsoft/TypeScript
@@ -775,6 +801,7 @@
   status: approved
   targets:
     - favo
+    - hive
   clean_room: not_required
   watch: >-
     New major version; breaking compiler/type-checker changes affecting
@@ -785,6 +812,12 @@
     Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
     dependency, tier: allowed (Apache-2.0). Compiler favo is written
     against, per package-lock.json, read now.
+
+
+    Update 2026-11-12: hive's web/ and bff/ use the same version (6.0.3),
+    read now from ../hive's branch feat/fatia-1-estrutura
+    (docs/dependencias-fatia-1.md). Approved by Gabriel da Silva.
+    `targets` now includes hive alongside favo.
 
 - name: vitest
   url: https://github.com/vitest-dev/vitest
@@ -802,6 +835,7 @@
   status: approved
   targets:
     - favo
+    - hive
   clean_room: not_required
   watch: >-
     New major version; changes affecting favo's global teardown /
@@ -812,6 +846,12 @@
     Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
     dependency, tier: allowed (MIT). Test runner for favo's whole suite
     (52/52 + RLS 10/10 and growing), per package-lock.json, read now.
+
+
+    Update 2026-11-12: hive's web/ and bff/ use version 5.0.5, same as
+    favo, read now from ../hive's branch feat/fatia-1-estrutura
+    (docs/dependencias-fatia-1.md). Approved by Gabriel da Silva.
+    `targets` now includes hive alongside favo.
 
 - name: tsx
   url: https://github.com/privatenumber/tsx
@@ -829,6 +869,7 @@
   status: approved
   targets:
     - favo
+    - hive
   clean_room: not_required
   watch: >-
     New major version affecting how `npm run ingest`
@@ -839,6 +880,13 @@
     Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
     dependency, tier: allowed (MIT). TypeScript runner favo uses for its
     `ingest` script, per package-lock.json, read now.
+
+
+    Update 2026-11-12: hive's bff/ uses the same version (4.23.15) to
+    run TS directly in dev, same pattern as favo's `api` script, read
+    now from ../hive's branch feat/fatia-1-estrutura
+    (docs/dependencias-fatia-1.md). Approved by Gabriel da Silva.
+    `targets` now includes hive alongside favo.
 
 - name: PostgreSQL
   url: https://github.com/postgres/postgres
@@ -1189,3 +1237,531 @@
     registry (registry.npmjs.org/jose): dist-tags.latest is 6.2.17,
     published 2026-11-09, license MIT -- matches the v6.2.17 tag read
     above.
+
+- name: react
+  url: https://github.com/facebook/react
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from the LICENSE file at the v19.3.1 tag
+      (raw.githubusercontent.com/facebook/react/v19.3.1/LICENSE), read
+      now: MIT License text, "Copyright (c) Meta Platforms, Inc. and
+      affiliates.". Matches registry.npmjs.org/react dist-tags.latest
+      (19.3.1) and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; breaking changes to hooks or the rendering model
+    that hive/web's component code depends on.
+  last_reviewed_version: v19.3.1
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). UI runtime library for hive/web, per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now.
+
+- name: react-dom
+  url: https://github.com/facebook/react
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Same repository, tag, and LICENSE text as the "react" entry above
+      (react-dom is published from packages/react-dom in the same
+      facebook/react monorepo, same v19.3.1 tag). Matches
+      registry.npmjs.org/react-dom dist-tags.latest (19.3.1) and its
+      license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version, in lockstep with the "react" entry above (same
+    monorepo, same release cadence).
+  last_reviewed_version: v19.3.1
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). DOM renderer for hive/web, per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now. Registered as a separate entry
+    from "react" per LICENSE_POLICY.md §2 (same upstream, but a
+    distinct npm package actually depended on).
+
+- name: vite
+  url: https://github.com/vitejs/vite
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from the LICENSE file at the v8.3.8 tag
+      (raw.githubusercontent.com/vitejs/vite/v8.3.8/LICENSE), read now:
+      MIT License text, "Copyright (c) 2019-present, VoidZero Inc. and
+      Vite contributors". Matches registry.npmjs.org/vite
+      dist-tags.latest (8.3.8) and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; changes to the plugin API that
+    @vitejs/plugin-react and @tailwindcss/vite depend on.
+  last_reviewed_version: v8.3.8
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). Dev server and build tool for hive/web, per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now.
+
+- name: "@vitejs/plugin-react"
+  url: https://github.com/vitejs/vite-plugin-react
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      This is a monorepo tagged per-package, not per-repo (e.g.
+      `plugin-react@6.3.0`, not `v6.3.0`) -- confirmed via
+      `git ls-remote --tags` before fetching. Confirmed from the
+      LICENSE file at that tag
+      (raw.githubusercontent.com/vitejs/vite-plugin-react/plugin-react@6.3.0/LICENSE),
+      read now: MIT License text, "Copyright (c) 2019-present, Yuxi
+      (Evan) You and Vite contributors". Matches
+      registry.npmjs.org/@vitejs/plugin-react dist-tags.latest (6.3.0)
+      and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; changes to Fast Refresh behavior that hive/web's
+    dev workflow relies on.
+  last_reviewed_version: "plugin-react@6.3.0"
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). Official Vite plugin for React (Fast Refresh)
+    used by hive/web, per docs/dependencias-fatia-1.md on ../hive's
+    branch feat/fatia-1-estrutura, read now.
+
+- name: tailwindcss
+  url: https://github.com/tailwindlabs/tailwindcss
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from the LICENSE file at the v4.3.5 tag
+      (raw.githubusercontent.com/tailwindlabs/tailwindcss/v4.3.5/LICENSE),
+      read now: MIT License text, "Copyright (c) Tailwind Labs, Inc.".
+      Matches registry.npmjs.org/tailwindcss dist-tags.latest (4.3.5)
+      and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; required by shadcn/ui's current Vite
+    installation guide (see the shadcn/ui entry below).
+  last_reviewed_version: v4.3.5
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). CSS framework for hive/web, per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now.
+
+- name: "@tailwindcss/vite"
+  url: https://github.com/tailwindlabs/tailwindcss
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Same monorepo and tag as the "tailwindcss" entry above
+      (packages/@tailwindcss-vite directory, same v4.3.5 tag, same root
+      LICENSE text). Matches registry.npmjs.org/@tailwindcss/vite
+      dist-tags.latest (4.3.5) and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version, in lockstep with the "tailwindcss" entry above
+    (same monorepo, same release cadence).
+  last_reviewed_version: v4.3.5
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). Official Tailwind v4 plugin for Vite, used by
+    hive/web alongside @vitejs/plugin-react in vite.config.ts, per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now. Registered as a separate entry
+    from "tailwindcss" per LICENSE_POLICY.md §2 (same upstream, but a
+    distinct npm package actually depended on).
+
+- name: "@radix-ui/react-slot"
+  url: https://github.com/radix-ui/primitives
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      No tag in this monorepo matches this package's own version
+      (1.5.0) -- confirmed via `git ls-remote --tags`: the repository's
+      only tag is "1.6.7", an unrelated overall-repo tag, and
+      @radix-ui/react-slot is versioned independently of it. Reviewed
+      instead against the main branch HEAD commit
+      eb3a2b7091293e27df8f9ba906632d8daa3d81a3 (confirmed via
+      `git ls-remote HEAD`, read 2026-11-12). LICENSE file at that
+      commit
+      (raw.githubusercontent.com/radix-ui/primitives/main/LICENSE): MIT
+      License text, "Copyright (c) 2022 WorkOS" (single license file
+      for the whole monorepo). Matches
+      registry.npmjs.org/@radix-ui/react-slot dist-tags.latest (1.5.0)
+      and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; used inside the `button.tsx` component shadcn/ui
+    copies into hive/web (the `asChild` prop) -- see the shadcn/ui
+    entry below.
+  last_reviewed_version: "main@eb3a2b7 (2026-11-12)"
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). Runtime dependency pulled in by the
+    shadcn/ui-copied `button.tsx` component in hive/web, per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now. No tagged release exists for this
+    package's own version in the monorepo (living repo for this
+    package), same situation as the "ESP Insights" and "Golioth
+    Firmware SDK" entries above.
+
+- name: class-variance-authority
+  url: https://github.com/joe-bell/cva
+  kind: dependency
+  license:
+    declared: "Apache-2.0"
+    verified: "Apache-2.0"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from the LICENSE file at the v0.7.1 tag
+      (raw.githubusercontent.com/joe-bell/cva/v0.7.1/LICENSE), read now:
+      Apache License 2.0 text, with "Copyright 2022 Joe Bell" at the
+      end. Matches registry.npmjs.org/class-variance-authority
+      dist-tags.latest (0.7.1) and its license field (Apache-2.0) --
+      note this is Apache-2.0, not MIT, unlike the other packages the
+      shadcn/ui-copied `button.tsx` pulls in.
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; used inside the `button.tsx` component shadcn/ui
+    copies into hive/web -- see the shadcn/ui entry below.
+  last_reviewed_version: v0.7.1
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (Apache-2.0). Runtime dependency pulled in by the
+    shadcn/ui-copied `button.tsx` component in hive/web, per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now.
+
+- name: clsx
+  url: https://github.com/lukeed/clsx
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from the license file (named "license", lowercase, no
+      extension) at the v2.1.1 tag
+      (raw.githubusercontent.com/lukeed/clsx/v2.1.1/license), read now:
+      MIT License text, "Copyright (c) Luke Edwards
+      <luke.edwards05@gmail.com> (lukeed.com)". Matches
+      registry.npmjs.org/clsx dist-tags.latest (2.1.1) and its license
+      field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; used inside `lib/utils.ts` (`cn()`) copied by
+    shadcn/ui -- see the shadcn/ui entry below.
+  last_reviewed_version: v2.1.1
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). Runtime dependency pulled in by the
+    shadcn/ui-copied `lib/utils.ts` helper in hive/web, per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now.
+
+- name: tailwind-merge
+  url: https://github.com/dcastil/tailwind-merge
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      This is a monorepo tagged per-package, not per-repo (e.g.
+      `tailwind-merge@3.7.0`, not `v3.7.0`) -- confirmed via
+      `git ls-remote --tags` before fetching. Confirmed from LICENSE.md
+      (not LICENSE -- this package names the file differently) at that
+      tag
+      (raw.githubusercontent.com/dcastil/tailwind-merge/tailwind-merge@3.7.0/LICENSE.md),
+      read now: MIT License text, "Copyright (c) 2021 Dany Castillo".
+      Matches registry.npmjs.org/tailwind-merge dist-tags.latest
+      (3.7.0) and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; used inside `lib/utils.ts` (`cn()`) copied by
+    shadcn/ui -- see the shadcn/ui entry below.
+  last_reviewed_version: "tailwind-merge@3.7.0"
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). Runtime dependency pulled in by the
+    shadcn/ui-copied `lib/utils.ts` helper in hive/web, per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now.
+
+- name: tw-animate-css
+  url: https://github.com/Wombosvideo/tw-animate-css
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from the LICENSE file at the v1.4.0 tag
+      (raw.githubusercontent.com/Wombosvideo/tw-animate-css/v1.4.0/LICENSE),
+      read now: MIT License text, "Copyright (c) 2025 Wombosvideo".
+      Matches registry.npmjs.org/tw-animate-css dist-tags.latest
+      (1.4.0) and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; successor compatibility if `shadcn init` ever
+    switches its default again (this package itself replaced the
+    deprecated `tailwindcss-animate` as the Tailwind v4 default).
+  last_reviewed_version: v1.4.0
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). Installed by default by `shadcn init` with
+    Tailwind v4 in hive/web, per docs/dependencias-fatia-1.md on
+    ../hive's branch feat/fatia-1-estrutura, read now.
+
+- name: oxlint
+  url: https://github.com/oxc-project/oxc
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      This is a monorepo tagged per-package, not per-repo (e.g.
+      `oxlint_v1.93.0`, not `v1.93.0`) -- confirmed via
+      `git ls-remote --tags` before fetching. Confirmed from the
+      LICENSE file at that tag
+      (raw.githubusercontent.com/oxc-project/oxc/oxlint_v1.93.0/LICENSE),
+      read now: MIT License text, "Copyright (c) 2024-present VoidZero
+      Inc. & Contributors" and "Copyright (c) 2023 Boshen". Matches
+      registry.npmjs.org/oxlint dist-tags.latest (1.93.0) and its
+      license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; whether the `react` plugin's
+    `rules-of-hooks`/`exhaustive-deps` default-enabled status changes
+    (verified empirically as off-by-default at this version -- see
+    ../hive's docs/dependencias-fatia-1.md), which would affect
+    hive/web's .oxlintrc.json design.
+  last_reviewed_version: "oxlint_v1.93.0"
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). Linter for hive/web (with the `react` plugin
+    enabled, for `rules-of-hooks`/`exhaustive-deps`) and hive/bff
+    (without it, no JSX/hooks there), per
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now. Chosen over favo's lack of any
+    configured linter -- registered as a deliberate divergence, with
+    adopting the same linter in favo left as a pendência there, per the
+    same doc.
+
+- name: "@testing-library/react"
+  url: https://github.com/testing-library/react-testing-library
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from the LICENSE file at the v16.3.3 tag
+      (raw.githubusercontent.com/testing-library/react-testing-library/v16.3.3/LICENSE),
+      read now: "The MIT License (MIT)" text, "Copyright (c)
+      2017-Present Kent C. Dodds". Matches
+      registry.npmjs.org/@testing-library/react dist-tags.latest
+      (16.3.3) and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; breaking changes to the render/query API that
+    hive/web's component tests (e.g. the Button render test) depend on.
+  last_reviewed_version: v16.3.3
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). React component test-rendering library for
+    hive/web, per docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura, read now.
+
+- name: "@testing-library/jest-dom"
+  url: https://github.com/testing-library/jest-dom
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from the LICENSE file at the v7.0.1 tag
+      (raw.githubusercontent.com/testing-library/jest-dom/v7.0.1/LICENSE),
+      read now: "The MIT License (MIT)" text, "Copyright (c) 2017 Kent
+      C. Dodds". Matches registry.npmjs.org/@testing-library/jest-dom
+      dist-tags.latest (7.0.1) and its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; changes to matcher behavior that hive/web's
+    component test assertions depend on.
+  last_reviewed_version: v7.0.1
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). DOM assertion matchers for hive/web's
+    component tests, per docs/dependencias-fatia-1.md on ../hive's
+    branch feat/fatia-1-estrutura, read now.
+
+- name: jsdom
+  url: https://github.com/jsdom/jsdom
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from LICENSE.txt (not LICENSE -- this project names the
+      file differently) at the v31.0.0 tag
+      (raw.githubusercontent.com/jsdom/jsdom/v31.0.0/LICENSE.txt), read
+      now: MIT License text, "jsdom: Copyright (c) 2010 Elijah Insua".
+      Matches registry.npmjs.org/jsdom dist-tags.latest (31.0.0) and
+      its license field (MIT).
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; changes to DOM API coverage that hive/web's
+    vitest component tests depend on running outside a real browser.
+  last_reviewed_version: v31.0.0
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: dependency,
+    tier: allowed (MIT). DOM environment for hive/web's vitest
+    component tests, per docs/dependencias-fatia-1.md on ../hive's
+    branch feat/fatia-1-estrutura, read now.
+
+- name: shadcn/ui
+  url: https://github.com/shadcn-ui/ui
+  kind: code-source
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-12"
+    notes: >-
+      Confirmed from LICENSE.md at the main branch
+      (raw.githubusercontent.com/shadcn-ui/ui/main/LICENSE.md), read
+      now: MIT License text, "Copyright (c) 2023 shadcn". No tagged
+      release matching the CLI version was checked against -- the CLI
+      itself (npm package "shadcn", dist-tags.latest 4.23.0, license
+      field MIT, confirmed via registry.npmjs.org/shadcn) is not what
+      is distributed; it only copies component source files out of
+      this repository at install time, which is why `kind:
+      code-source` applies (LICENSE_POLICY.md §2) rather than
+      `dependency`.
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New component versions copied into hive/web/src/components/ui/;
+    any change to the registry's licensing terms.
+  last_reviewed_version: "main (CLI shadcn@4.23.0)"
+  reviewed_at: "2026-11-12"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-12 as kind: code-source,
+    tier: allowed (MIT), per LICENSE_POLICY.md §7 rule 2
+    (code-source MUST have tier: allowed -- satisfied). The CLI (`npx
+    shadcn@4.23.0 add <component>`) copies component source (e.g.
+    ui/button.tsx) into hive/web/src/components/ui/, which becomes
+    hive's own repository code -- not a runtime dependency. `clean_room:
+    not_required` because tier: allowed code-source does not require it
+    (LICENSE_POLICY.md §8.1). MIT requires preserving the copyright
+    notice and permission text when copying; the copied component files
+    themselves do not carry that header, so a central
+    THIRD_PARTY_NOTICES.md at hive's repository root (not per-file, not
+    inside web/) will carry the verbatim MIT text plus a note of what
+    was copied from where -- creating that file is hive implementation
+    work (Etapa 3), not a forage concern. Proposed in
+    docs/dependencias-fatia-1.md on ../hive's branch
+    feat/fatia-1-estrutura.
