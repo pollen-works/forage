@@ -477,6 +477,7 @@
   status: approved
   targets:
     - favo
+    - hive
   clean_room: not_required
   watch: >-
     New major fastify version; changes to the bundled
@@ -491,6 +492,13 @@
     API (favo/docs/plan-v0.1.md §16). Already present in favo's
     package.json before this phase; registered here as a gate before
     F5 implementation per CLAUDE.md, pendência 1.
+
+
+    Update 2026-11-12: hive's bff/ uses the same version (5.12.7) as
+    its HTTP server (Etapa 2, `GET /healthz` only so far), read now
+    from ../hive's branch feat/fatia-1-estrutura
+    (docs/dependencias-fatia-1.md). Approved by Gabriel da Silva.
+    `targets` now includes hive alongside favo.
 
 - name: "@fastify/cors"
   url: https://github.com/fastify/fastify-cors
@@ -624,6 +632,7 @@
   status: approved
   targets:
     - favo
+    - hive
   clean_room: not_required
   watch: >-
     New major version; behavioral changes to schema compilation/caching
@@ -639,6 +648,14 @@
     equivalent read of the lockfile; favo's own code never touches
     @fastify/ajv-compiler's separate internal Ajv instance (see the
     "fastify" entry above).
+
+
+    Update 2026-11-12: hive's bff/ uses the same version (8.20.0), for
+    JSON Schema validation of environment config and routes, same
+    pattern as favo's own Ajv instance (never the compiler's internal
+    one), read now from ../hive's branch feat/fatia-1-estrutura
+    (docs/dependencias-fatia-1.md). Approved by Gabriel da Silva.
+    `targets` now includes hive alongside favo.
 
 - name: ajv-formats
   url: https://github.com/ajv-validator/ajv-formats
@@ -745,6 +762,7 @@
   status: approved
   targets:
     - favo
+    - hive
   clean_room: not_required
   watch: >-
     New major version; changes to structured-logging output shape that
@@ -756,6 +774,14 @@
     Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
     dependency, tier: allowed (MIT). Structured logger favo uses
     throughout, per package-lock.json, read now.
+
+
+    Update 2026-11-12: hive's bff/ uses the same version (10.4.0), as a
+    structured logger that never logs Cookie/Authorization and returns
+    generic errors, same pattern as favo, read now from ../hive's
+    branch feat/fatia-1-estrutura (docs/dependencias-fatia-1.md).
+    Approved by Gabriel da Silva. `targets` now includes hive alongside
+    favo.
 
 - name: TypeScript
   url: https://github.com/microsoft/TypeScript
@@ -775,6 +801,7 @@
   status: approved
   targets:
     - favo
+    - hive
   clean_room: not_required
   watch: >-
     New major version; breaking compiler/type-checker changes affecting
@@ -785,6 +812,12 @@
     Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
     dependency, tier: allowed (Apache-2.0). Compiler favo is written
     against, per package-lock.json, read now.
+
+
+    Update 2026-11-12: hive's web/ and bff/ use the same version (6.0.3),
+    read now from ../hive's branch feat/fatia-1-estrutura
+    (docs/dependencias-fatia-1.md). Approved by Gabriel da Silva.
+    `targets` now includes hive alongside favo.
 
 - name: vitest
   url: https://github.com/vitest-dev/vitest
@@ -802,6 +835,7 @@
   status: approved
   targets:
     - favo
+    - hive
   clean_room: not_required
   watch: >-
     New major version; changes affecting favo's global teardown /
@@ -812,6 +846,12 @@
     Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
     dependency, tier: allowed (MIT). Test runner for favo's whole suite
     (52/52 + RLS 10/10 and growing), per package-lock.json, read now.
+
+
+    Update 2026-11-12: hive's web/ and bff/ use version 5.0.5, same as
+    favo, read now from ../hive's branch feat/fatia-1-estrutura
+    (docs/dependencias-fatia-1.md). Approved by Gabriel da Silva.
+    `targets` now includes hive alongside favo.
 
 - name: tsx
   url: https://github.com/privatenumber/tsx
@@ -829,6 +869,7 @@
   status: approved
   targets:
     - favo
+    - hive
   clean_room: not_required
   watch: >-
     New major version affecting how `npm run ingest`
@@ -839,6 +880,13 @@
     Approved by Gabriel Henrique da Silva on 2026-10-31 as kind:
     dependency, tier: allowed (MIT). TypeScript runner favo uses for its
     `ingest` script, per package-lock.json, read now.
+
+
+    Update 2026-11-12: hive's bff/ uses the same version (4.23.15) to
+    run TS directly in dev, same pattern as favo's `api` script, read
+    now from ../hive's branch feat/fatia-1-estrutura
+    (docs/dependencias-fatia-1.md). Approved by Gabriel da Silva.
+    `targets` now includes hive alongside favo.
 
 - name: PostgreSQL
   url: https://github.com/postgres/postgres
