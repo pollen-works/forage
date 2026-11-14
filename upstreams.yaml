@@ -545,6 +545,7 @@
   status: approved
   targets:
     - favo
+    - hive
   clean_room: not_required
   watch: >-
     New major version; changes to the storage/key-generation API that
@@ -557,7 +558,10 @@
     dependency, tier: allowed (MIT). Per-API-key request rate limiting
     for favo's F5 REST API (favo/docs/plan-v0.1.md §16.0, §16.5).
     Registered as a gate before F5 implementation per CLAUDE.md,
-    pendência 1.
+    pendência 1. `hive` added to targets on 2026-11-14: hive's BFF
+    plans to reuse the same package to rate-limit `/auth/login` and
+    `/auth/callback` (hive/docs/plano-login.md), per
+    chore/register-hive-login-deps.
 
 - name: "@fastify/swagger"
   url: https://github.com/fastify/fastify-swagger
@@ -731,6 +735,7 @@
   status: approved
   targets:
     - favo
+    - hive
   clean_room: not_required
   watch: >-
     New major version; changes to pool/client error classification that
@@ -744,6 +749,10 @@
     for all database access, per package-lock.json, read now. Not to be
     confused with the "PostgreSQL" entry below, which covers the
     database server itself, a separate upstream with its own license.
+    `hive` added to targets on 2026-11-14: hive's BFF uses the same
+    `pg@8.23.1` for its own dedicated session database
+    (hive/docs/plano-login.md §"Driver do Postgres", ADR 0003), per
+    chore/register-hive-login-deps.
 
 - name: pino
   url: https://github.com/pinojs/pino
@@ -1783,3 +1792,111 @@
     work (Etapa 3), not a forage concern. Proposed in
     docs/dependencias-fatia-1.md on ../hive's branch
     feat/fatia-1-estrutura.
+
+- name: openid-client
+  url: https://github.com/panva/openid-client
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-14"
+    notes: >-
+      Confirmed from LICENSE.md at the v6.8.8 tag
+      (raw.githubusercontent.com/panva/openid-client/v6.8.8/LICENSE.md),
+      read now: MIT License text, "Copyright (c) 2016 Filip Skokan",
+      verbatim, no additional restriction. Tag existence confirmed via
+      `git ls-remote --tags`.
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major/minor version; any change to the authorization-code +
+    PKCE flow helpers or `fetchUserInfo`/discovery caching behavior that
+    hive's BFF OIDC login flow (hive/docs/plano-login.md §3, "Recomendação:
+    openid-client") relies on.
+  last_reviewed_version: "v6.8.8"
+  reviewed_at: "2026-11-14"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-14 as kind: dependency,
+    tier: allowed (MIT). OIDC client library for hive's BFF
+    authorization-code + PKCE login flow, per hive/docs/plano-login.md
+    §3. Pinned to 6.8.8 (published 2026-09-05), not 6.8.9 (published
+    2026-11-02) or 6.9.0 (published 2026-11-13): CHANGELOG.md at the
+    v6.8.9 tag shows only one change over 6.8.8 -- "types: support
+    exactOptionalPropertyTypes" (closes #903), a TypeScript types-only
+    fix, no security content -- and
+    `api.github.com/repos/panva/openid-client/security-advisories`
+    returns no advisories for the repo. Decision: register 6.8.8
+    instead of waiting out 6.8.9's two-week window, since 6.8.9 carries
+    no fix 6.8.8 lacks. package.json at the v6.8.8 tag declares
+    `"jose": "^6.2.12"` and `"oauth4webapi": "^3.8.8"`, both satisfied
+    by the versions registered here (jose 6.2.17, oauth4webapi 3.8.8).
+    Registered as a gate before hive's Etapa 4 (login) implementation,
+    per CLAUDE.md hive fatia 1 notes.
+
+- name: oauth4webapi
+  url: https://github.com/panva/oauth4webapi
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-14"
+    notes: >-
+      Confirmed from LICENSE.md at the v3.8.8 tag
+      (raw.githubusercontent.com/panva/oauth4webapi/v3.8.8/LICENSE.md),
+      read now: MIT License text, "Copyright (c) 2022 Filip Skokan",
+      verbatim, no additional restriction. Tag existence confirmed via
+      `git ls-remote --tags`.
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; this is a transitive dependency of openid-client
+    (pinned here only to track its own license/version precisely) --
+    revisit alongside any openid-client upgrade.
+  last_reviewed_version: "v3.8.8"
+  reviewed_at: "2026-11-14"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-14 as kind: dependency,
+    tier: allowed (MIT). Transitive dependency of openid-client@6.8.8
+    (its package.json declares `"oauth4webapi": "^3.8.8"`, read now
+    from registry.npmjs.org/openid-client/6.8.8) -- 3.8.8 is the latest
+    published version satisfying that range (published 2026-09-05, well
+    past any two-week-old-release window as of this registration).
+    Registered as a gate before hive's Etapa 4 (login) implementation,
+    alongside openid-client.
+
+- name: "@fastify/cookie"
+  url: https://github.com/fastify/fastify-cookie
+  kind: dependency
+  license:
+    declared: "MIT"
+    verified: "MIT"
+    verified_at: "2026-11-14"
+    notes: >-
+      Confirmed from the LICENSE file at the v11.1.5 tag
+      (raw.githubusercontent.com/fastify/fastify-cookie/v11.1.5/LICENSE),
+      read now: MIT License text, "Copyright (c) 2017-present The
+      Fastify team <https://github.com/fastify/fastify#team>", verbatim,
+      no additional restriction. Tag existence confirmed via
+      `git ls-remote --tags`.
+  tier: allowed
+  status: approved
+  targets:
+    - hive
+  clean_room: not_required
+  watch: >-
+    New major version; changes to cookie signing/parsing options that
+    hive's BFF session cookie (httpOnly/Secure/SameSite, signed per
+    hive/docs/plano-login.md) relies on.
+  last_reviewed_version: v11.1.5
+  reviewed_at: "2026-11-14"
+  notes: >-
+    Approved by Gabriel da Silva on 2026-11-14 as kind: dependency,
+    tier: allowed (MIT). Signs/parses hive's BFF session cookie
+    (hive/docs/plano-login.md, "Assinado ... com @fastify/cookie").
+    Registered as a gate before hive's Etapa 4 (login) implementation.
